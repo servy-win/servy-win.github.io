@@ -44,7 +44,15 @@
   <!-- SEO -->
   <meta name="robots" content="index, follow">
   <link rel="alternate" hreflang="en" href="https://servy-win.github.io/?lang=en">
+  <link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de">
+  <link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es">
+  <link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br">
+  <link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt">
+  <link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it">
   <link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko">
   <link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/">
   <link rel="canonical" href="https://servy-win.github.io/">
 
@@ -103,18 +111,9 @@
     "license": "https://opensource.org/licenses/MIT"
   }
   </script>
-  <script>
-    (function () {
-      let savedTheme;
-      try {
-        savedTheme = localStorage.getItem('theme');
-      } catch {
-        savedTheme = null;
-      }
-      const theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/home.css">
 </head>
 
 <body>
@@ -162,13 +161,13 @@
         <a href="/downloads/" class="header-link" title="View Servy download statistics" data-i18n="nav.downloads"
           data-i18n-title="nav.downloadsTitle">Downloads</a>
 
-        <!-- <a href="/#support" class="header-link support-link" title="Support Servy development"
+        <a href="/#support" class="header-link support-link" title="Support Servy development"
           data-i18n-title="nav.supportTitle">
           <svg aria-hidden="true" height="16" width="16" data-view-component="true" class="heart">
             <use href="#icon-support" />
           </svg>
           <span data-i18n="nav.support">Support</span>
-        </a> -->
+        </a>
 
         <a href="/contact/" class="header-link" data-i18n="nav.contact">Contact</a>
       </div>
@@ -189,7 +188,16 @@
           <div class="lang-menu" id="lang-menu">
             <button type="button" class="lang-option" data-lang="en" data-selected="true"
               aria-current="true">English</button>
+            <button type="button" class="lang-option" data-lang="fr" aria-current="false">Français</button>
+            <button type="button" class="lang-option" data-lang="de" aria-current="false">Deutsch</button>
+            <button type="button" class="lang-option" data-lang="es" aria-current="false">Español</button>
+            <button type="button" class="lang-option" data-lang="pt-br" aria-current="false">Português (Brasil)</button>
+            <button type="button" class="lang-option" data-lang="pt-pt" aria-current="false">Português
+              (Portugal)</button>
+            <button type="button" class="lang-option" data-lang="it" aria-current="false">Italiano</button>
             <button type="button" class="lang-option" data-lang="zh" aria-current="false">简体中文</button>
+            <button type="button" class="lang-option" data-lang="ja" aria-current="false">日本語</button>
+            <button type="button" class="lang-option" data-lang="ko" aria-current="false">한국어</button>
           </div>
         </div>
 
@@ -303,6 +311,12 @@
                 <use href="#icon-check" />
               </svg>
               <span data-i18n="home.hero.secBullet2">Available on WinGet, Chocolatey, Scoop, and Patch My PC</span>
+            </li>
+            <li>
+              <svg class="check-icon" width="12" height="10" aria-hidden="true">
+                <use href="#icon-check" />
+              </svg>
+              <span data-i18n="home.hero.secBullet3">UI and Installer Available in 10 Languages</span>
             </li>
           </ul>
         </div>
@@ -511,7 +525,7 @@
     </section>
 
     <section id="support">
-      <h2 data-i18n="home.support.heading">Support</h2>
+      <h2 data-i18n="home.support.heading">Support the Project</h2>
       <p data-i18n="home.support.desc">
         Servy is free and open source. If it helped you, saved you time, or powered your production workflows, consider
         supporting the project to keep it active, independent, and free for everyone.
@@ -573,11 +587,12 @@
         data-i18n="footer.changelog">Changelog</a>
       <a href="https://github.com/aelassas/servy/blob/main/LICENSE.txt" target="_blank" rel="noopener noreferrer"
         data-i18n="footer.license">License</a>
+      <a href="/privacy/" data-i18n="footer.privacy">Privacy</a>
     </div>
 
     <p>
       &copy; <span id="year"></span> <span data-i18n="footer.copyright">Servy by
-        <a href="https://servy-win.github.io/" target="_blank" rel="noopener noreferrer">Akram El Assas</a>. All rights
+        <a href="https://wexdev.com/" target="_blank" rel="noopener noreferrer">Akram El Assas</a>. All rights
         reserved.</span>
     </p>
   </footer>
@@ -590,6 +605,11 @@
       </path>
     </svg>
   </button>
+
+  <section id="cookie-notice" class="cookie-notice" aria-label="Cookie notice" data-i18n-aria-label="cookie.ariaLabel">
+    <p data-i18n="cookie.message">This site uses cookies. <a href="/privacy/">Learn more</a>.</p>
+    <button id="cookie-notice-ok" type="button" data-i18n="cookie.ok">OK</button>
+  </section>
 
   <script type="module" src="/src/js/main.js"></script>
 </body>

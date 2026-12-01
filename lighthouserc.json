@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["/index.html", "/downloads/index.html", "/contact/index.html"],
+      "url": ["/index.html", "/downloads/index.html", "/contact/index.html", "/privacy/index.html"],
       "numberOfRuns": 1,
       "settings": {
         "preset": "desktop",

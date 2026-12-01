@@ -24,6 +24,17 @@
   <meta property="og:url" content="https://servy-win.github.io/downloads/">
   <meta property="og:site_name" content="Servy">
   <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/?lang=en">
+  <link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de">
+  <link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es">
+  <link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br">
+  <link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt">
+  <link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it">
+  <link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko">
+  <link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/">
   <link rel="canonical" href="https://servy-win.github.io/downloads/">
 
   <!-- LLM Discovery Links -->
@@ -39,18 +50,8 @@
   <meta name="twitter:image" content="https://servy-win.github.io/servy-tiny.png">
   <meta name="twitter:image:alt" content="Servy: Run Any App as a Native Windows Service">
 
-  <script>
-    (function () {
-      let savedTheme;
-      try {
-        savedTheme = localStorage.getItem('theme');
-      } catch {
-        savedTheme = null;
-      }
-      const theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/stats.css">
 </head>
 
 <body class="is-loading">
@@ -67,7 +68,7 @@
         <a href="/downloads/" class="header-link selected" aria-current="page" title="View Servy download statistics"
           data-i18n="nav.downloads" data-i18n-title="nav.downloadsTitle">Downloads</a>
 
-        <!-- <a href="/#support" class="header-link support-link" title="Support Servy development"
+        <a href="/#support" class="header-link support-link" title="Support Servy development"
           data-i18n-title="nav.supportTitle">
           <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" data-view-component="true"
             class="heart">
@@ -76,7 +77,7 @@
             </path>
           </svg>
           <span data-i18n="nav.support">Support</span>
-        </a> -->
+        </a>
 
         <a href="/contact/" class="header-link" data-i18n="nav.contact">Contact</a>
       </div>
@@ -93,7 +94,7 @@
               </path>
             </svg>
             <span class="sr-only" data-i18n="nav.selectLanguage">Select language</span>
-            <span id="lang-current">EN</span>
+            <span id="lang-current">English</span>
             <svg class="icon chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
               aria-hidden="true">
@@ -103,7 +104,16 @@
           <div class="lang-menu" id="lang-menu">
             <button type="button" class="lang-option" data-lang="en" data-selected="true"
               aria-current="true">English</button>
+            <button type="button" class="lang-option" data-lang="fr" aria-current="false">Français</button>
+            <button type="button" class="lang-option" data-lang="de" aria-current="false">Deutsch</button>
+            <button type="button" class="lang-option" data-lang="es" aria-current="false">Español</button>
+            <button type="button" class="lang-option" data-lang="pt-br" aria-current="false">Português (Brasil)</button>
+            <button type="button" class="lang-option" data-lang="pt-pt" aria-current="false">Português
+              (Portugal)</button>
+            <button type="button" class="lang-option" data-lang="it" aria-current="false">Italiano</button>
             <button type="button" class="lang-option" data-lang="zh" aria-current="false">简体中文</button>
+            <button type="button" class="lang-option" data-lang="ja" aria-current="false">日本語</button>
+            <button type="button" class="lang-option" data-lang="ko" aria-current="false">한국어</button>
           </div>
         </div>
 
@@ -185,6 +195,7 @@
         data-i18n="footer.changelog">Changelog</a>
       <a href="https://github.com/aelassas/servy/blob/main/LICENSE.txt" target="_blank" rel="noopener noreferrer"
         data-i18n="footer.license">License</a>
+      <a href="/privacy/" data-i18n="footer.privacy">Privacy</a>
     </div>
 
     <p>
@@ -202,6 +213,11 @@
       </path>
     </svg>
   </button>
+
+  <section id="cookie-notice" class="cookie-notice" aria-label="Cookie notice" data-i18n-aria-label="cookie.ariaLabel">
+    <p data-i18n="cookie.message">This site uses cookies. <a href="/privacy/">Learn more</a>.</p>
+    <button id="cookie-notice-ok" type="button" data-i18n="cookie.ok">OK</button>
+  </section>
 
   <script type="module" src="/src/js/stats.js"></script>
 </body>

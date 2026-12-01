@@ -5,7 +5,7 @@
  */
 
 import { initGA } from './ga.js'
-import { initLanguageMenu, loadInitialLanguage } from './i18n.js'
+import { closeLanguageMenu, initLanguageMenu, loadInitialLanguage } from './i18n.js'
 
 export const getStoredTheme = () => {
   try {
@@ -18,6 +18,22 @@ export const getStoredTheme = () => {
 const storeTheme = (theme) => {
   try {
     localStorage.setItem('theme', theme)
+  } catch {
+    // Storage may be unavailable in privacy-restricted browsing contexts.
+  }
+}
+
+export const getStoredCookieNotice = () => {
+  try {
+    return localStorage.getItem('cookie-notice-dismissed')
+  } catch {
+    return null
+  }
+}
+
+const storeCookieNotice = () => {
+  try {
+    localStorage.setItem('cookie-notice-dismissed', 'true')
   } catch {
     // Storage may be unavailable in privacy-restricted browsing contexts.
   }
@@ -47,6 +63,9 @@ export const initCommonLayout = () => {
 
   // Initialize Back to Top Button
   initBackToTop()
+
+  // Initialize Cookie Notice Banner
+  initCookieNotice()
 
   // Initialize Footer Year
   initCopyrightYear()
@@ -78,6 +97,10 @@ export const initHeaderHamburger = () => {
     e.stopPropagation()
 
     const isOpening = !navLinks.classList.contains('active')
+    if (isOpening) {
+      closeLanguageMenu()
+    }
+    navLinks.classList.add('nav-ready')
     navLinks.classList.toggle('active')
     hamburger.classList.toggle('active')
 
@@ -190,6 +213,28 @@ export const initBackToTop = () => {
 
   backToTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  })
+}
+
+/**
+ * Initializes the dismissible cookie notice banner and remembers user dismissal.
+ * @returns {void}
+ */
+export const initCookieNotice = () => {
+  const notice = document.getElementById('cookie-notice')
+  const okBtn = document.getElementById('cookie-notice-ok')
+  if (!notice || !okBtn) return
+
+  if (getStoredCookieNotice() === 'true') {
+    notice.classList.remove('show')
+    return
+  }
+
+  notice.classList.add('show')
+
+  okBtn.addEventListener('click', () => {
+    storeCookieNotice()
+    notice.classList.remove('show')
   })
 }
 

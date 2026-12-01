@@ -22,6 +22,26 @@ const SAMPLE_ZH = {
   'nav.docsTitle': '查看 Servy 文档',
 }
 
+const SAMPLE_FR = {
+  'home.title': 'Servy - Wrapper de services Windows de niveau entreprise',
+  'home.description': 'Description française',
+  'nav.home': 'Accueil',
+  'home.features.shutdown.desc': 'Arrête proprement les processus avec <code>Ctrl+C</code>.',
+  'contact.form.namePlaceholder': 'Nom',
+  'nav.toggleDarkMode': 'Basculer le mode sombre',
+  'nav.docsTitle': 'Consulter la documentation de Servy',
+}
+
+const SAMPLE_PT_BR = {
+  'home.title': 'Servy - Wrapper de Serviços Windows de Nível Empresarial',
+  'home.description': 'Descrição em português do Brasil',
+  'nav.home': 'Início',
+  'home.features.shutdown.desc': 'Encerra processos de forma limpa com <code>Ctrl+C</code>.',
+  'contact.form.namePlaceholder': 'Nome',
+  'nav.toggleDarkMode': 'Alternar modo escuro',
+  'nav.docsTitle': 'Ver a documentação do Servy',
+}
+
 let assignMock
 
 const buildDOM = () => {
@@ -39,6 +59,14 @@ const buildDOM = () => {
       <div class="lang-menu" id="lang-menu">
         <button type="button" data-lang="en" data-selected="true" aria-current="true">English</button>
         <button type="button" data-lang="zh" aria-current="false">简体中文</button>
+        <button type="button" data-lang="fr" aria-current="false">Français</button>
+        <button type="button" data-lang="de" aria-current="false">Deutsch</button>
+        <button type="button" data-lang="es" aria-current="false">Español</button>
+        <button type="button" data-lang="ja" aria-current="false">日本語</button>
+        <button type="button" data-lang="pt-br" aria-current="false">Português (Brasil)</button>
+        <button type="button" data-lang="pt-pt" aria-current="false">Português (Portugal)</button>
+        <button type="button" data-lang="it" aria-current="false">Italiano</button>
+        <button type="button" data-lang="ko" aria-current="false">한국어</button>
       </div>
     </div>
     <a href="/" data-i18n="nav.home" data-i18n-title="nav.docsTitle" title="View Servy documentation">Home</a>
@@ -53,9 +81,10 @@ const buildDOM = () => {
   `
 }
 
-const mockFetchSuccess = (map = { en: SAMPLE_EN, zh: SAMPLE_ZH }) => {
+const mockFetchSuccess = (map = { en: SAMPLE_EN, zh: SAMPLE_ZH, fr: SAMPLE_FR, 'pt-br': SAMPLE_PT_BR }) => {
   globalThis.fetch = jest.fn(async (url) => {
-    const lang = url.includes('zh.json') ? 'zh' : 'en'
+    const match = url.match(/locales\/([a-z-]+)\.json$/)
+    const lang = match ? match[1] : 'en'
     // eslint-disable-next-line security/detect-object-injection
     const payload = map[lang]
     if (!payload) {
@@ -71,7 +100,6 @@ const mockFetchSuccess = (map = { en: SAMPLE_EN, zh: SAMPLE_ZH }) => {
 
 beforeEach(() => {
   localStorage.clear()
-  sessionStorage.clear()
   assignMock = jest.spyOn(i18n.navigation, 'assign').mockImplementation(() => {})
   window.currentLang = 'en'
   delete window.translations
@@ -85,8 +113,8 @@ afterEach(() => {
 })
 
 describe('supportedLangs', () => {
-  test('exposes English and Simplified Chinese', () => {
-    expect(i18n.supportedLangs).toEqual(['en', 'zh'])
+  test('exposes all supported languages', () => {
+    expect(i18n.supportedLangs).toEqual(['en', 'zh', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko'])
   })
 })
 
@@ -129,6 +157,22 @@ describe('setLang', () => {
     window.removeEventListener('langchange', listener)
   })
 
+  test('supports newly added languages and updates og:locale and toggle label', async () => {
+    await i18n.setLang('fr', true)
+
+    expect(globalThis.fetch).toHaveBeenCalledWith('/locales/fr.json')
+    expect(document.documentElement.lang).toBe('fr')
+    expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('fr_FR')
+    expect(document.getElementById('lang-current').textContent).toBe('Français')
+
+    await i18n.setLang('pt-br', true)
+
+    expect(globalThis.fetch).toHaveBeenCalledWith('/locales/pt-br.json')
+    expect(document.documentElement.lang).toBe('pt-br')
+    expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('pt_BR')
+    expect(document.getElementById('lang-current').textContent).toBe('Português (BR)')
+  })
+
   test('removes ?lang query param and sets clean canonical when keepQueryParam is false', async () => {
     window.history.replaceState({}, '', 'http://localhost/downloads?lang=zh#top')
 
@@ -141,27 +185,10 @@ describe('setLang', () => {
   })
 
   test('falls back to English for unsupported language codes', async () => {
-    await i18n.setLang('fr', true)
+    await i18n.setLang('ru', true)
 
     expect(window.currentLang).toBe('en')
     expect(globalThis.fetch).toHaveBeenCalledWith('/locales/en.json')
-  })
-
-  test('uses valid sessionStorage cache without re-fetching and refreshes expired cache', async () => {
-    await i18n.setLang('zh', true)
-    expect(globalThis.fetch).toHaveBeenCalledTimes(1)
-
-    // Second call uses cache
-    await i18n.setLang('zh', true)
-    expect(globalThis.fetch).toHaveBeenCalledTimes(1)
-
-    // Expire cache entry
-    const cached = JSON.parse(sessionStorage.getItem('i18n-cache'))
-    cached.zh.timestamp = Date.now() - 20 * 60 * 1000
-    sessionStorage.setItem('i18n-cache', JSON.stringify(cached))
-
-    await i18n.setLang('zh', true)
-    expect(globalThis.fetch).toHaveBeenCalledTimes(2)
   })
 
   test('handles title without data-i18n and handles storage/fetch errors gracefully', async () => {
@@ -194,10 +221,27 @@ describe('switchLang', () => {
   })
 
   test('falls back to English for unsupported language codes', () => {
-    i18n.switchLang('fr')
+    i18n.switchLang('ru')
 
     expect(localStorage.getItem('lang')).toBe('en')
-    expect(assignMock).toHaveBeenCalledWith('http://localhost/?lang=en')
+    expect(assignMock).toHaveBeenCalledWith('http://localhost/')
+  })
+})
+
+describe('closeLanguageMenu', () => {
+  test('closes an open language dropdown and handles missing elements safely', () => {
+    const dropdown = document.getElementById('lang-dropdown')
+    const toggle = document.getElementById('lang-toggle')
+    dropdown.classList.add('open')
+    toggle.setAttribute('aria-expanded', 'true')
+
+    i18n.closeLanguageMenu()
+
+    expect(dropdown.classList.contains('open')).toBe(false)
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+
+    document.body.innerHTML = ''
+    expect(() => i18n.closeLanguageMenu()).not.toThrow()
   })
 })
 
@@ -247,14 +291,14 @@ describe('initLanguageMenu', () => {
     expect(localStorage.getItem('lang')).toBe('zh')
     expect(assignMock).toHaveBeenCalledWith('http://localhost/?lang=zh')
 
-    // Anchor link smooth scroll preserves ?lang=zh
+// Anchor link smooth scroll preserves ?lang=zh without adding a hash
     window.history.replaceState({}, '', 'http://localhost/?lang=zh')
     const supportSection = document.getElementById('support')
     supportSection.scrollIntoView = jest.fn()
     document.getElementById('anchor-support').click()
     expect(supportSection.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' })
     expect(window.location.search).toBe('?lang=zh')
-    expect(window.location.hash).toBe('#support')
+    expect(window.location.hash).toBe('')
 
     // Empty and nonexistent anchors are no-ops
     document.getElementById('anchor-empty').click()
@@ -282,14 +326,10 @@ describe('loadInitialLanguage & window events', () => {
     expect(window.currentLang).toBe('en')
   })
 
-test('handles popstate event and preserves sessionStorage cache on beforeunload', async () => {
+  test('handles popstate event', async () => {
     window.history.replaceState({}, '', 'http://localhost/?lang=zh')
     window.dispatchEvent(new PopStateEvent('popstate'))
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(window.currentLang).toBe('zh')
-
-    sessionStorage.setItem('i18n-cache', '{}')
-    window.dispatchEvent(new Event('beforeunload'))
-    expect(sessionStorage.getItem('i18n-cache')).toBe('{}')
   })
 })

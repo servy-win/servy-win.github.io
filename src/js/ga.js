@@ -6,9 +6,28 @@
  */
 
 /**
+ * Removes legacy Google Conversion Linker storage keys if present from prior visits.
+ * @returns {void}
+ */
+function clearConversionLinkerStorage() {
+  try {
+    localStorage.removeItem('_gcl_ls')
+  } catch {
+    // Ignore storage access errors
+  }
+
+  document.cookie = '_gcl_au=; Max-Age=0; path=/; SameSite=Lax'
+  const parts = location.hostname.split('.')
+  if (parts.length >= 2) {
+    const rootDomain = parts.slice(-2).join('.')
+    document.cookie = `_gcl_au=; Max-Age=0; path=/; domain=.${rootDomain}; SameSite=Lax`
+  }
+}
+
+/**
  * Initializes Google Analytics and other Google tracking IDs using a lazy-loading strategy.
  * The scripts are only injected once the user performs an interaction (mouse move or touch).
- * * @param {...string} ids - One or more Google tracking IDs (e.g., 'G-XXXXX', 'AW-XXXXX').
+ * @param {...string} ids - One or more Google tracking IDs (e.g., 'G-XXXXX', 'AW-XXXXX').
  * @returns {void}
  */
 export function initGA(...ids) {
@@ -28,24 +47,39 @@ export function initGA(...ids) {
     if (loaded || !ids[0]) return
     loaded = true
 
+    clearConversionLinkerStorage()
+
     // Initialize the dataLayer and the gtag function
     window.dataLayer = window.dataLayer || []
     window.gtag = function gtag() {
       window.dataLayer.push(arguments)
     }
 
+    // Deny ad storage/linker while keeping standard GA4 analytics enabled
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'granted'
+    })
+    window.gtag('set', 'linker', { accept_incoming: false })
+
     const script = document.createElement('script')
     script.src = `https://www.googletagmanager.com/gtag/js?id=${ids[0]}`
     script.async = true
-    
+
     script.onload = () => {
       window.gtag('js', new Date())
       // Configure every ID passed to the function
       ids.forEach((id) => {
-        window.gtag('config', id)
+        window.gtag('config', id, {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          ads_data_redaction: true
+        })
       })
     }
-    
+
     document.head.appendChild(script)
   }
 

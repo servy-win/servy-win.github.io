@@ -151,11 +151,19 @@
    ========================================================================== */
 
 html {
-  scroll-padding-top: 1rem;
+  background-color: var(--bg-color);
 }
 
 html[lang="zh"] {
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+html[lang="ja"] {
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+html[lang="ko"] {
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
 html[data-loading] body {
@@ -188,6 +196,11 @@ a {
   outline-offset: 2px;
 }
 
+:not(pre)>code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* ==========================================================================
    4. LAYOUT & CONTAINERS
    ========================================================================== */
@@ -200,7 +213,7 @@ a {
   padding: 0 1rem;
 }
 
-section {
+section:not(.cookie-notice) {
   margin-bottom: 2rem;
 }
 
@@ -216,27 +229,31 @@ section {
    5. TYPOGRAPHY
    ========================================================================== */
 
-section h1,
-section h2,
-section h3,
-section h4 {
+section:not(.cookie-notice) h1,
+section:not(.cookie-notice) h2,
+section:not(.cookie-notice) h3,
+section:not(.cookie-notice) h4 {
   color: var(--primary);
 }
 
-section h3 {
+section:not(.cookie-notice) h3 {
   font-size: 1rem;
 }
 
-section p,
-section li {
+section:not(.cookie-notice) p,
+section:not(.cookie-notice) li {
   font-size: 1rem;
   line-height: 1.6rem;
   margin-left: auto;
   margin-right: auto;
 }
 
-html[lang="zh"] section p,
-html[lang="zh"] section li {
+html[lang="zh"] section:not(.cookie-notice) p,
+html[lang="zh"] section:not(.cookie-notice) li,
+html[lang="ja"] section:not(.cookie-notice) p,
+html[lang="ja"] section:not(.cookie-notice) li,
+html[lang="ko"] section:not(.cookie-notice) p,
+html[lang="ko"] section:not(.cookie-notice) li {
   line-height: 1.75rem;
 }
 
@@ -420,13 +437,16 @@ a.logo {
     padding: 50px 20px;
     transform: translateX(100%);
     visibility: hidden;
-    transition: transform 0.4s ease, visibility 0s linear 0.4s;
     box-shadow: -5px 0 15px var(--drawer-shadow);
     z-index: 1500;
   }
 
+  .nav-links.nav-ready {
+    transition: transform 0.4s ease, visibility 0s linear 0.4s;
+  }
+
   .nav-links.active {
-    transform: none;
+    transform: translateX(0);
     visibility: visible;
     transition: transform 0.4s ease;
   }
@@ -441,7 +461,7 @@ a.logo {
   }
 
   .header-actions {
-    margin-right: 1rem;
+    margin-right: 0.5rem;
   }
 }
 
@@ -484,6 +504,7 @@ a.logo {
 
 .lang-toggle .chevron {
   transition: transform 0.2s ease;
+  display: none;
 }
 
 .lang-dropdown.open .lang-toggle .chevron {
@@ -495,15 +516,17 @@ a.logo {
   position: absolute;
   top: calc(100% + 0.35rem);
   right: 0;
-  min-width: 136px;
+  min-width: 165px;
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
   background-color: var(--dropdown-bg);
   border: 1px solid var(--dropdown-border);
   border-radius: var(--border-radius);
   box-shadow: var(--dropdown-shadow);
-  padding: 0.3rem;
+  padding: 0.4rem 0px;
   z-index: 1600;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0;
 }
 
 .lang-dropdown.open .lang-menu {
@@ -515,15 +538,14 @@ a.logo {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 38px;
+  min-height: 35px;
   min-width: 0;
   padding: 0.45rem 0.75rem;
   background: transparent;
   color: var(--dropdown-text);
   border: none;
-  border-radius: var(--border-radius);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -540,13 +562,13 @@ a.logo {
 }
 
 @media (max-width: 768px) {
-  .header-actions {
-    margin-right: 0.5rem;
-  }
-
   .lang-toggle {
     padding: 0 0.4rem;
     gap: 0.25rem;
+  }
+
+  .lang-menu .lang-option {
+    min-height: 40px;
   }
 }
 
@@ -789,8 +811,18 @@ footer p {
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  z-index: 1000;
-  transition: opacity 0.2s, visibility 0.2s;
+  z-index: 1002;
+  transition: bottom 0.2s ease, opacity 0.2s, visibility 0.2s;
+}
+
+body.banner-visible #back-to-top {
+  bottom: calc(2rem + var(--banner-height, 56px) + 0.75rem);
+}
+
+body:has(.cookie-notice.show) #back-to-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 #back-to-top.show {
@@ -802,6 +834,81 @@ footer p {
   width: 28px;
   height: 28px;
   fill: var(--btn-text);
+}
+
+.cookie-notice {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1001;
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: calc(100vw - 4rem);
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  background-color: var(--dropdown-bg);
+  color: var(--text-color);
+  border: 1px solid var(--dropdown-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--dropdown-shadow);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.cookie-notice.show {
+  display: flex;
+}
+
+.cookie-notice p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.cookie-notice a {
+  color: var(--secondary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.cookie-notice button {
+  flex-shrink: 0;
+  padding: 0.4rem 0.85rem;
+  min-height: 34px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.cookie-notice button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  body.banner-visible #back-to-top {
+    bottom: calc(1rem + var(--banner-height, 56px));
+  }
+
+  body:has(.cookie-notice.show) #back-to-top {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cookie-notice {
+    right: 1rem;
+    left: 1rem;
+    bottom: 1rem;
+    max-width: none;
+    justify-content: space-between;
+  }
 }
 
 .heart {
@@ -819,7 +926,8 @@ footer p {
   .nav-links.active,
   .hamburger span,
   .lang-toggle .chevron,
-  #back-to-top {
+  #back-to-top,
+  .cookie-notice button {
     transition: none;
   }
 }

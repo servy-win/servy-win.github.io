@@ -42,7 +42,7 @@ body.is-loading footer {
 .total-downloads-card h2 {
   margin-top: 0;
   font-size: 1.2rem;
-  color: var(--text-color);
+  color: var(--text-color) !important;
 }
 
 .big-number {
@@ -250,6 +250,10 @@ body.is-loading footer {
 }
 
 html[lang="zh"] .stat .label,
-html[lang="zh"] .asset-meta {
+html[lang="zh"] .asset-meta,
+html[lang="ja"] .stat .label,
+html[lang="ja"] .asset-meta,
+html[lang="ko"] .stat .label,
+html[lang="ko"] .asset-meta {
   line-height: 1.5;
 }

@@ -6,8 +6,6 @@
  */
 
 import * as utils from './utils.js'
-import '../css/base.css'
-import '../css/stats.css'
 
 const REPO = 'aelassas/servy'
 const CACHE_KEY = `github_stats_${REPO}`
@@ -28,8 +26,21 @@ function t(key, fallback) {
   return window.translations?.[key] || fallback
 }
 
+const LOCALE_MAP = {
+  en: 'en-US',
+  zh: 'zh-CN',
+  fr: 'fr-FR',
+  de: 'de-DE',
+  es: 'es-ES',
+  ja: 'ja-JP',
+  'pt-br': 'pt-BR',
+  'pt-pt': 'pt-PT',
+  it: 'it-IT',
+  ko: 'ko-KR',
+}
+
 function getLocale() {
-  return window.currentLang === 'zh' ? 'zh-CN' : 'en-US'
+  return LOCALE_MAP[window.currentLang] || 'en-US'
 }
 
 /**

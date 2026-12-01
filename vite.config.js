@@ -7,19 +7,43 @@ import { minify as minifyJs } from 'terser'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
+const themeHeadPlugin = () => ({
+  name: 'inject-theme-head',
+  transformIndexHtml() {
+    return [
+      {
+        tag: 'script',
+        children: `(function () {
+  let savedTheme;
+  try {
+    savedTheme = localStorage.getItem('theme');
+  } catch {
+    savedTheme = null;
+  }
+  const theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();`,
+        injectTo: 'head',
+      },
+    ]
+  },
+})
+
 const i18nHeadPlugin = () => ({
   name: 'inject-i18n-head',
   transformIndexHtml() {
     return [
       {
         tag: 'style',
-        children: 'html[data-loading] body { visibility: hidden; }',
+        children: `html { background-color: var(--bg-color, #f9f9f9); }
+html[data-theme="dark"] { background-color: var(--bg-color, #1B1D24); }
+html[data-loading] body { visibility: hidden; }`,
         injectTo: 'head',
       },
       {
         tag: 'script',
         children: `(function () {
-  const supported = ['en', 'zh'];
+  const supported = ['en', 'zh', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko'];
   const urlLang = new URLSearchParams(window.location.search).get('lang');
   let storedLang = null;
   try { storedLang = localStorage.getItem('lang'); } catch {}
@@ -150,10 +174,12 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         stats: resolve(__dirname, 'downloads/index.html'),
         contact: resolve(__dirname, 'contact/index.html'),
+        privacy: resolve(__dirname, 'privacy/index.html'),
       },
     },
   },
   plugins: [
+    themeHeadPlugin(),
     i18nHeadPlugin(),
     terserBundlePlugin(),
     htmlMinifyPlugin(),

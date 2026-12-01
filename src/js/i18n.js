@@ -1,7 +1,9 @@
 /**
  * @file i18n.js
- * @description Internationalization (i18n) module supporting English ('en') and Simplified Chinese ('zh').
- * Handles loading, caching, and applying localized strings, URL query synchronization,
+ * @description Internationalization (i18n) module supporting English ('en'), Simplified Chinese ('zh'),
+ * French ('fr'), German ('de'), Spanish ('es'), Japanese ('ja'), Brazilian Portuguese ('pt-br'),
+ * European Portuguese ('pt-pt'), Italian ('it'), and Korean ('ko').
+ * Handles loading and applying localized strings, URL query synchronization,
  * canonical SEO tags, and the header language switcher menu.
  */
 
@@ -21,7 +23,7 @@ window.currentLang = 'en'
  * List of supported language codes.
  * @type {string[]}
  */
-export const supportedLangs = ['en', 'zh']
+export const supportedLangs = ['en', 'zh', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko']
 
 /**
  * Native display labels for supported languages.
@@ -30,19 +32,32 @@ export const supportedLangs = ['en', 'zh']
 const langLabels = {
   en: 'English',
   zh: '中文',
+  fr: 'Français',
+  de: 'Deutsch',
+  es: 'Español',
+  ja: '日本語',
+  'pt-br': 'Português (BR)',
+  'pt-pt': 'Português (PT)',
+  it: 'Italiano',
+  ko: '한국어',
 }
 
 /**
- * The key used to store language translations in sessionStorage.
- * @type {string}
+ * Open Graph locale codes for supported languages.
+ * @type {Object.<string, string>}
  */
-const CACHE_KEY = 'i18n-cache'
-
-/**
- * Time-to-live (TTL) for cached translations in milliseconds (10 minutes).
- * @type {number}
- */
-const CACHE_TTL = 10 * 60 * 1000
+const ogLocales = {
+  en: 'en_US',
+  zh: 'zh_CN',
+  fr: 'fr_FR',
+  de: 'de_DE',
+  es: 'es_ES',
+  ja: 'ja_JP',
+  'pt-br': 'pt_BR',
+  'pt-pt': 'pt_PT',
+  it: 'it_IT',
+  ko: 'ko_KR',
+}
 
 /**
  * Safely reads the stored language preference from localStorage.
@@ -135,59 +150,6 @@ export function applyTranslations(translations) {
 }
 
 /**
- * Get translations from sessionStorage cache (if valid).
- * @param {string} lang
- * @returns {Object|null}
- */
-function getCachedTranslations(lang) {
-  try {
-    const raw = sessionStorage.getItem(CACHE_KEY)
-    if (!raw) return null
-
-    const cache = JSON.parse(raw)
-    // eslint-disable-next-line security/detect-object-injection
-    const entry = cache[lang]
-    if (!entry) return null
-
-    if (Date.now() - entry.timestamp > CACHE_TTL) return null
-    return entry.translations
-  } catch {
-    return null
-  }
-}
-
-/**
- * Store translations in sessionStorage cache.
- * @param {string} lang
- * @param {Object} translations
- */
-function setCachedTranslations(lang, translations) {
-  try {
-    const raw = sessionStorage.getItem(CACHE_KEY)
-    const cache = raw ? JSON.parse(raw) : {}
-    // eslint-disable-next-line security/detect-object-injection
-    cache[lang] = {
-      timestamp: Date.now(),
-      translations,
-    }
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify(cache))
-  } catch (err) {
-    console.warn(`Failed to cache translations for "${lang}":`, err)
-  }
-}
-
-/**
- * Clear i18n cache on page unload.
- */
-// window.addEventListener('beforeunload', () => {
-//   try {
-//     sessionStorage.removeItem(CACHE_KEY)
-//   } catch {
-//     // Ignore storage errors on unload
-//   }
-// })
-
-/**
  * Highlights the currently selected language button and updates the toggle label.
  *
  * @param {string} lang - The language code to highlight.
@@ -229,15 +191,10 @@ export async function setLang(lang, keepQueryParam = true) {
     // Update the document's <html lang="..."> attribute
     document.documentElement.lang = targetLang
 
-    // Load translations from cache or fetch from server
-    let translations = getCachedTranslations(targetLang)
-
-    if (!translations) {
-      const res = await fetch(`${base}locales/${targetLang}.json`)
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      translations = await res.json()
-      setCachedTranslations(targetLang, translations)
-    }
+    // Fetch translations from server
+    const res = await fetch(`${base}locales/${targetLang}.json`)
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const translations = await res.json()
 
     // Apply translations to the current page
     applyTranslations(translations)
@@ -270,18 +227,17 @@ export async function setLang(lang, keepQueryParam = true) {
     // Update Open Graph locale metadata
     const ogLocale = document.querySelector('meta[property="og:locale"]')
     if (ogLocale) {
-      ogLocale.setAttribute('content', targetLang === 'zh' ? 'zh_CN' : 'en_US')
+      // eslint-disable-next-line security/detect-object-injection
+      ogLocale.setAttribute('content', ogLocales[targetLang] || 'en_US')
     }
 
-    // Update URL query parameter if requested
+    // Update URL query parameter while preserving any active hash fragment
     const url = new URL(window.location.href)
     if (keepQueryParam) {
       url.searchParams.set('lang', targetLang)
     } else {
       url.searchParams.delete('lang')
     }
-
-    // Remove any hash fragment from the URL when changing language
     url.hash = ''
 
     window.history.replaceState({}, '', url)
@@ -331,7 +287,11 @@ export function switchLang(lang) {
   storeLang(targetLang)
 
   const url = new URL(window.location.href)
-  url.searchParams.set('lang', targetLang)
+  if (targetLang === 'en') {
+    url.searchParams.delete('lang')
+  } else {
+    url.searchParams.set('lang', targetLang)
+  }
   url.hash = ''
 
   navigation.assign(url.toString())
@@ -342,29 +302,41 @@ export function switchLang(lang) {
  * @returns {void}
  */
 function bindAnchorLinks() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach((anchor) => {
     if (anchor.dataset.anchorBound === 'true') return
     anchor.dataset.anchorBound = 'true'
 
     anchor.addEventListener('click', (e) => {
-      const targetId = anchor.getAttribute('href')
+      const href = anchor.getAttribute('href')
+      const isRootHash = href.startsWith('/#')
+      const isHomePage = window.location.pathname === '/' || window.location.pathname === '/index.html'
+
+      // On subpages (e.g., /privacy/), allow normal navigation to /#support
+      if (isRootHash && !isHomePage) return
+
+      const targetId = isRootHash ? href.slice(1) : href
       if (targetId === '#') return
 
       const targetElem = document.querySelector(targetId)
       if (targetElem) {
         e.preventDefault()
-
-        // Smooth scroll to target
         targetElem.scrollIntoView({ behavior: 'smooth' })
-
-        // Properly construct URL with query params BEFORE hash
-        const url = new URL(window.location.href)
-        url.hash = targetId
-
-        window.history.pushState({}, '', url)
       }
     })
   })
+}
+
+/**
+ * Closes the header language dropdown menu if it is open.
+ * @returns {void}
+ */
+export function closeLanguageMenu() {
+  const dropdown = document.getElementById('lang-dropdown')
+  const toggle = document.getElementById('lang-toggle')
+  if (!dropdown || !toggle) return
+
+  dropdown.classList.remove('open')
+  toggle.setAttribute('aria-expanded', 'false')
 }
 
 /**
@@ -383,11 +355,6 @@ export function initLanguageMenu() {
   if (toggle.dataset.i18nBound === 'true') return
   toggle.dataset.i18nBound = 'true'
 
-  const closeMenu = () => {
-    dropdown.classList.remove('open')
-    toggle.setAttribute('aria-expanded', 'false')
-  }
-
   toggle.addEventListener('click', (e) => {
     e.stopPropagation()
     const isOpening = !dropdown.classList.contains('open')
@@ -398,7 +365,7 @@ export function initLanguageMenu() {
   menu.querySelectorAll('[data-lang]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const selectedLang = btn.getAttribute('data-lang')
-      closeMenu()
+      closeLanguageMenu()
       if (selectedLang && selectedLang !== window.currentLang) {
         switchLang(selectedLang) // reloads the page with the new language
         // setLang(selectedLang, true) // no reload
@@ -408,13 +375,13 @@ export function initLanguageMenu() {
 
   document.addEventListener('click', (event) => {
     if (!dropdown.contains(event.target) && dropdown.classList.contains('open')) {
-      closeMenu()
+      closeLanguageMenu()
     }
   })
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && dropdown.classList.contains('open')) {
-      closeMenu()
+      closeLanguageMenu()
       toggle.focus()
     }
   })
@@ -431,6 +398,7 @@ export async function loadInitialLanguage() {
   const params = new URLSearchParams(window.location.search)
   const urlLang = params.get('lang')
   const storedLang = getStoredLang()
+  const initialHash = window.location.hash
 
   const hasUrlLang = supportedLangs.includes(urlLang)
   const lang = hasUrlLang
@@ -448,6 +416,13 @@ export async function loadInitialLanguage() {
     await setLang(lang, hasUrlLang)
   } finally {
     document.documentElement.removeAttribute('data-loading')
+
+    if (initialHash && initialHash !== '#') {
+      const targetElem = document.querySelector(initialHash)
+      if (targetElem) {
+        targetElem.scrollIntoView({ behavior: 'smooth' })
+      }
+    }
   }
 }
 

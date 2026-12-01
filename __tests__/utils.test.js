@@ -6,13 +6,14 @@ jest.unstable_mockModule('../src/js/ga.js', () => ({
 }))
 
 jest.unstable_mockModule('../src/js/i18n.js', () => ({
+  closeLanguageMenu: jest.fn(),
   initLanguageMenu: jest.fn(),
   loadInitialLanguage: jest.fn().mockResolvedValue(undefined),
 }))
 
 // 2. You MUST use dynamic imports for the modules you want to mock
 const { initGA } = await import('../src/js/ga.js')
-const { initLanguageMenu, loadInitialLanguage } = await import('../src/js/i18n.js')
+const { closeLanguageMenu, initLanguageMenu, loadInitialLanguage } = await import('../src/js/i18n.js')
 const utils = await import('../src/js/utils.js')
 
 test('getStoredTheme returns null safely if localStorage throws an error', () => {
@@ -28,6 +29,17 @@ test('getStoredTheme returns null safely if localStorage throws an error', () =>
   spy.mockRestore()
 })
 
+test('getStoredCookieNotice returns null safely if localStorage throws an error', () => {
+  const spy = jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+    throw new Error('SecurityError: LocalStorage is disabled')
+  })
+
+  const result = utils.getStoredCookieNotice()
+  expect(result).toBeNull()
+
+  spy.mockRestore()
+})
+
 describe('initCommonLayout', () => {
   beforeEach(() => {
     // Reset DOM
@@ -36,6 +48,7 @@ describe('initCommonLayout', () => {
       <div id="nav-links"></div>
       <button id="dark-mode-toggle"></button>
       <button id="back-to-top"></button>
+      <section id="cookie-notice"><button id="cookie-notice-ok" type="button">OK</button></section>
       <span id="year"></span>
     `
 
@@ -68,6 +81,7 @@ describe('initCommonLayout', () => {
     expect(initGA).toHaveBeenCalledWith('G-VQ7924LC4H')
     expect(initLanguageMenu).toHaveBeenCalledTimes(1)
     expect(loadInitialLanguage).toHaveBeenCalledTimes(1)
+    expect(document.getElementById('cookie-notice').classList.contains('show')).toBe(true)
   })
 })
 
@@ -160,17 +174,20 @@ describe('Utility Functions (utils.js)', () => {
     rAFSpy.mockRestore()
   })
 
-  test('initHeaderHamburger toggles active class on click', () => {
+  test('initHeaderHamburger toggles active class on click and closes language menu when opening', () => {
+    closeLanguageMenu.mockClear()
     utils.initHeaderHamburger()
     const hamburger = document.getElementById('hamburger-menu')
     const navLinks = document.getElementById('nav-links')
 
     hamburger.click()
+    expect(closeLanguageMenu).toHaveBeenCalledTimes(1)
     expect(navLinks.classList.contains('active')).toBe(true)
     expect(hamburger.classList.contains('active')).toBe(true)
     expect(document.body.style.overflow).toBe('hidden')
 
     hamburger.click()
+    expect(closeLanguageMenu).toHaveBeenCalledTimes(1)
     expect(navLinks.classList.contains('active')).toBe(false)
   })
 
@@ -342,5 +359,62 @@ describe('Utility Functions Guard Clauses', () => {
 
     // The if(yearElement) block won't execute, coverage will show the branch skip
     expect(() => utils.initCopyrightYear()).not.toThrow()
+  })
+
+  test('initCookieNotice returns early if elements are missing', () => {
+    document.body.innerHTML = ''
+
+    expect(() => utils.initCookieNotice()).not.toThrow()
+  })
+})
+
+describe('Cookie Notice Banner (initCookieNotice)', () => {
+  beforeEach(() => {
+    document.body.innerHTML = `
+      <section id="cookie-notice" class="cookie-notice">
+        <p>This site uses cookies. <a href="/privacy/">Learn more</a>.</p>
+        <button id="cookie-notice-ok" type="button">OK</button>
+      </section>
+    `
+    localStorage.clear()
+    jest.restoreAllMocks()
+  })
+
+  test('shows banner when not dismissed and hides + stores choice on OK click', () => {
+    const notice = document.getElementById('cookie-notice')
+    const okBtn = document.getElementById('cookie-notice-ok')
+
+    utils.initCookieNotice()
+    expect(notice.classList.contains('show')).toBe(true)
+
+    okBtn.click()
+    expect(notice.classList.contains('show')).toBe(false)
+    expect(localStorage.getItem('cookie-notice-dismissed')).toBe('true')
+  })
+
+  test('keeps banner hidden when user already dismissed it', () => {
+    localStorage.setItem('cookie-notice-dismissed', 'true')
+    const notice = document.getElementById('cookie-notice')
+    notice.classList.add('show')
+
+    utils.initCookieNotice()
+    expect(notice.classList.contains('show')).toBe(false)
+  })
+
+  test('hides banner even if localStorage.setItem throws an error', () => {
+    const spy = jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError')
+    })
+
+    const notice = document.getElementById('cookie-notice')
+    const okBtn = document.getElementById('cookie-notice-ok')
+
+    utils.initCookieNotice()
+    expect(notice.classList.contains('show')).toBe(true)
+
+    expect(() => okBtn.click()).not.toThrow()
+    expect(notice.classList.contains('show')).toBe(false)
+
+    spy.mockRestore()
   })
 })

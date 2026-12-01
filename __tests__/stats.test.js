@@ -540,6 +540,23 @@ describe('localization (langchange)', () => {
     expect(document.querySelector('.assets-section h4').textContent).toBe('发布文件')
     expect(document.querySelector('.asset-downloads').textContent).toBe('1 次下载')
     expect(byId('last-updated').textContent).toMatch(/^最后更新：/)
+
+    window.currentLang = 'fr'
+    window.translations = {
+      'downloads.lastUpdated': 'Dernière mise à jour :',
+      'downloads.badge.prerelease': 'Préversion',
+      'downloads.label.downloads': 'Téléchargements :',
+      'downloads.label.author': 'Auteur :',
+      'downloads.assetsHeading': 'Fichiers',
+      'downloads.downloadsCountSuffix': 'téléchargements',
+    }
+    window.dispatchEvent(new Event('langchange'))
+
+    expect(document.querySelector('.badge.pre').textContent).toBe('Préversion')
+    expect(document.querySelector('.stat .label').textContent).toBe('Téléchargements :')
+    expect(document.querySelector('.assets-section h4').textContent).toBe('Fichiers')
+    expect(document.querySelector('.asset-downloads').textContent).toBe('1 téléchargements')
+    expect(byId('last-updated').textContent).toMatch(/^Dernière mise à jour :/)
   })
 
   test('updates visible error message when language changes after a fetch error', async () => {

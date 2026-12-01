@@ -5,7 +5,6 @@
  */
 
 import * as utils from './utils.js'
-import '../css/base.css'
 
 /**
  * Module scripts are deferred, so the DOM is already parsed here.

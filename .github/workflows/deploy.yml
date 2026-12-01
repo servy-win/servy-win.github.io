@@ -11,6 +11,7 @@ on:
       - "index.html"
       - "contact/index.html"
       - "downloads/index.html"
+      - "privacy/index.html"
       - "vite.config.js"
       - "package*.json"
       - ".github/workflows/deploy.yml"

@@ -78,9 +78,12 @@ describe('Google Analytics Initialization (ga.js)', () => {
   )
 
   test('configures multiple IDs correctly on script load', () => {
+    localStorage.setItem('_gcl_ls', '{"schema":"gcl"}')
     initGA('G-1', 'AW-2')
 
     window.dispatchEvent(new Event('mousemove'))
+
+    expect(localStorage.getItem('_gcl_ls')).toBeNull()
 
     const script = document.querySelector('script')
     expect(script).not.toBeNull()
@@ -92,14 +95,40 @@ describe('Google Analytics Initialization (ga.js)', () => {
     expect(window.dataLayer).toBeDefined()
     expect(typeof window.gtag).toBe('function')
 
-    // Filter dataLayer entries for 'config' actions
-    const configCalls = Array.from(window.dataLayer)
-      .map(args => Array.from(args))
-      .filter(args => args[0] === 'config')
+    const dataLayerCalls = Array.from(window.dataLayer).map(args => Array.from(args))
+
+    expect(dataLayerCalls).toContainEqual([
+      'consent',
+      'default',
+      {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'granted'
+      }
+    ])
+
+    const configCalls = dataLayerCalls.filter(args => args[0] === 'config')
 
     expect(configCalls).toEqual([
-      ['config', 'G-1'],
-      ['config', 'AW-2']
+      [
+        'config',
+        'G-1',
+        {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          ads_data_redaction: true
+        }
+      ],
+      [
+        'config',
+        'AW-2',
+        {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          ads_data_redaction: true
+        }
+      ]
     ])
   })
 })
