@@ -1,642 +1,202 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://servy-win.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=zh</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=fr</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=de</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=es</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=ja</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=pt-br</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=pt-pt</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=it</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/?lang=ko</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=zh</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=fr</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=de</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=es</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=ja</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=pt-br</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=pt-pt</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=it</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/downloads/?lang=ko</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/downloads/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/downloads/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/downloads/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/downloads/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/downloads/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/downloads/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/downloads/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/downloads/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/downloads/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/downloads/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/downloads/" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=zh</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=fr</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=de</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=es</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=ja</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=pt-br</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=pt-pt</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=it</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/contact/?lang=ko</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/contact/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/contact/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/contact/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/contact/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/contact/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/contact/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/contact/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/contact/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/contact/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/contact/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/contact/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=zh</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=fr</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=de</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=es</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=ja</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=pt-br</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=pt-pt</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=it</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://servy-win.github.io/privacy/?lang=ko</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://servy-win.github.io/privacy/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://servy-win.github.io/privacy/?lang=zh" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://servy-win.github.io/privacy/?lang=fr" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://servy-win.github.io/privacy/?lang=de" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://servy-win.github.io/privacy/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://servy-win.github.io/privacy/?lang=ja" />
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://servy-win.github.io/privacy/?lang=pt-br" />
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://servy-win.github.io/privacy/?lang=pt-pt" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://servy-win.github.io/privacy/?lang=it" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://servy-win.github.io/privacy/?lang=ko" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://servy-win.github.io/privacy/" />
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
