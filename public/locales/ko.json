@@ -102,7 +102,7 @@
   "contact.description": "문의, 제안 및 지원을 위한 Servy 문의 페이지입니다.",
   "contact.ogDescription": "문의, 제안 및 지원을 위해 Servy 팀에 연락하세요.",
   "contact.heading": "문의",
-  "contact.intro": "제안, 기능 요청, 문제 또는 버그 신고가 있는 경우 GitHub에서 <a href=\"https://github.com/aelassas/servy/issues\" target=\"_blank\" rel=\"noopener noreferrer\">이슈를 등록</a>해 주세요. 일반 문의는 아래 양식을 통해 연락하실 수 있습니다. 최대한 빠르게 답변드리겠습니다.",
+  "contact.intro": "제안, 기능 요청, 문제 또는 버그 제보가 있는 경우 GitHub에서 <a href=\"https://github.com/aelassas/servy/issues\" target=\"_blank\" rel=\"noopener noreferrer\">이슈를 등록</a>해 주세요. 일반 문의 사항은 아래 양식을 통해 연락하실 수 있습니다. GitHub 이슈와 문의 메시지는 모두 영어로 작성해 주셔야 합니다. 최대한 빠르게 답변드리겠습니다.",
   "contact.form.nameLabel": "이름",
   "contact.form.namePlaceholder": "이름",
   "contact.form.emailLabel": "이메일",

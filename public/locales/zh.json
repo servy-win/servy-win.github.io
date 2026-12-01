@@ -102,7 +102,7 @@
   "contact.description": "Servy 联系页面，用于咨询、建议与技术支持。",
   "contact.ogDescription": "联系 Servy 团队以进行咨询、提出建议或获取支持。",
   "contact.heading": "联系我们",
-  "contact.intro": "如果您有功能建议、需求请求、使用问题或错误报告，请在 GitHub 上<a href=\"https://github.com/aelassas/servy/issues\" target=\"_blank\" rel=\"noopener noreferrer\">提交 Issue</a>。如需一般性咨询，可通过下方表单与我们联系，我们将尽快回复。",
+  "contact.intro": "如果您有任何建议、功能请求、问题或错误报告，请在 GitHub 上<a href=\"https://github.com/aelassas/servy/issues\" target=\"_blank\" rel=\"noopener noreferrer\">提交 Issue</a>。如需一般咨询，您可以通过下方的表单与我们联系。请注意，GitHub Issue 和联系消息均须使用英文撰写。我们将尽快回复您。",
   "contact.form.nameLabel": "姓名",
   "contact.form.namePlaceholder": "姓名",
   "contact.form.emailLabel": "电子邮箱",

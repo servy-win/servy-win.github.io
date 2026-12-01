@@ -102,7 +102,7 @@
   "contact.description": "Página de contato do Servy para dúvidas, sugestões e suporte.",
   "contact.ogDescription": "Entre em contato com a equipe do Servy para dúvidas, sugestões e suporte.",
   "contact.heading": "Contato",
-  "contact.intro": "Se você tiver sugestões, solicitações de recursos, problemas ou relatos de bugs, <a href=\"https://github.com/aelassas/servy/issues\" target=\"_blank\" rel=\"noopener noreferrer\">abra uma issue</a> no GitHub. Para dúvidas gerais, entre em contato conosco usando o formulário abaixo. Responderemos o mais breve possível.",
+  "contact.intro": "Se você tiver sugestões, solicitações de recursos, problemas ou relatos de bugs, <a href=\"https://github.com/aelassas/servy/issues\" target=\"_blank\" rel=\"noopener noreferrer\">abra uma issue</a> no GitHub. Para dúvidas gerais, entre em contato conosco usando o formulário abaixo. Observe que tanto as issues do GitHub quanto as mensagens de contato devem ser escritas em inglês. Responderemos o mais rápido possível.",
   "contact.form.nameLabel": "Nome",
   "contact.form.namePlaceholder": "Nome",
   "contact.form.emailLabel": "E-mail",
