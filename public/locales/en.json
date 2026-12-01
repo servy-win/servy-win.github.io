@@ -23,7 +23,7 @@
   "common.backToTop": "Back to top",
   "common.copied": "Copied",
   "cookie.ariaLabel": "Cookie notice",
-  "cookie.message": "This site uses cookies. <a href=\"/privacy/\">Learn more</a>.",
+  "cookie.message": "This site uses cookies. <a href=\"/privacy/\">Learn more<span class=\"sr-only\"> about our privacy policy</span></a>.",
   "cookie.ok": "OK",
   "home.title": "Servy - Enterprise-Grade Windows Service Wrapper",
   "home.keywords": "windows service wrapper, run app as windows service, service wrapper, nssm alternative, winsw alternative",

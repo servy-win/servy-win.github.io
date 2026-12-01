@@ -23,7 +23,7 @@
   "common.backToTop": "返回顶部",
   "common.copied": "已复制",
   "cookie.ariaLabel": "Cookie 提示",
-  "cookie.message": "本网站使用 Cookie。<a href=\"/privacy/\">了解更多</a>。",
+  "cookie.message": "本网站使用 Cookie。<a href=\"/privacy/\">了解更多<span class=\"sr-only\">关于我们的隐私政策</span></a>。",
   "cookie.ok": "确定",
   "home.title": "Servy - 企业级 Windows 服务包装器",
   "home.keywords": "windows 服务包装器, 将应用作为 windows 服务运行, 服务包装器, nssm 替代, winsw 替代",

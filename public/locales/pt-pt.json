@@ -23,7 +23,7 @@
   "common.backToTop": "Voltar ao topo",
   "common.copied": "Copiado",
   "cookie.ariaLabel": "Aviso de cookies",
-  "cookie.message": "Este site utiliza cookies. <a href=\"/privacy/\">Saber mais</a>.",
+  "cookie.message": "Este site utiliza cookies. <a href=\"/privacy/\">Saiba mais<span class=\"sr-only\"> sobre a nossa política de privacidade</span></a>.",
   "cookie.ok": "OK",
   "home.title": "Servy - Wrapper de Serviços Windows de Nível Empresarial",
   "home.keywords": "wrapper de serviço windows, executar aplicação como serviço windows, service wrapper, alternativa ao nssm, alternativa ao winsw",

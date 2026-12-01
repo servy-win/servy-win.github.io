@@ -23,7 +23,7 @@
   "common.backToTop": "맨 위로",
   "common.copied": "복사됨",
   "cookie.ariaLabel": "쿠키 안내",
-  "cookie.message": "이 사이트는 쿠키를 사용합니다. <a href=\"/privacy/\">자세히 알아보기</a>.",
+  "cookie.message": "이 사이트는 쿠키를 사용합니다. <a href=\"/privacy/\">자세히 알아보기<span class=\"sr-only\"> (개인정보 처리방침)</span></a>.",
   "cookie.ok": "확인",
   "home.title": "Servy - 엔터프라이즈급 Windows 서비스 래퍼",
   "home.keywords": "windows 서비스 래퍼, 앱을 windows 서비스로 실행, 서비스 래퍼, nssm 대안, winsw 대안",

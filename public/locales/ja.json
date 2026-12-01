@@ -23,7 +23,7 @@
   "common.backToTop": "トップへ戻る",
   "common.copied": "コピーしました",
   "cookie.ariaLabel": "Cookie に関するお知らせ",
-  "cookie.message": "当サイトでは Cookie を使用しています。<a href=\"/privacy/\">詳細</a>",
+  "cookie.message": "このサイトでは Cookie を使用しています。<a href=\"/privacy/\">詳細を見る<span class=\"sr-only\">（プライバシーポリシー）</span></a>。",
   "cookie.ok": "OK",
   "home.title": "Servy - エンタープライズグレードの Windows サービスラッパー",
   "home.keywords": "windows サービスラッパー, アプリを windows サービスとして実行, サービスラッパー, nssm 代替, winsw 代替",
