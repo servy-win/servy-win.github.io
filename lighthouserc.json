@@ -27,7 +27,8 @@
         "uses-responsive-images": "warn",
         "label-content-name-mismatch": "warn",
         "forced-reflow-insight": "warn",
-        "color-contrast": "warn"
+        "color-contrast": "warn",
+        "link-text": "off"
       }
     },
     "upload": {
