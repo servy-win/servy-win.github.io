@@ -49,7 +49,6 @@ const buildDOM = () => {
     <title data-i18n="home.title">Servy - Enterprise-Grade Windows Service Wrapper</title>
     <meta name="description" data-i18n-content="home.description" content="English description">
     <meta property="og:locale" content="en_US">
-    <link rel="canonical" href="https://servy-win.github.io/">
   `
   document.body.innerHTML = `
     <div class="lang-dropdown" id="lang-dropdown">
@@ -100,7 +99,7 @@ const mockFetchSuccess = (map = { en: SAMPLE_EN, zh: SAMPLE_ZH, fr: SAMPLE_FR, '
 
 beforeEach(() => {
   localStorage.clear()
-  assignMock = jest.spyOn(i18n.navigation, 'assign').mockImplementation(() => {})
+  assignMock = jest.spyOn(i18n.navigation, 'assign').mockImplementation(() => { })
   window.currentLang = 'en'
   delete window.translations
   window.history.replaceState({}, '', 'http://localhost/')
@@ -173,7 +172,12 @@ describe('setLang', () => {
     expect(document.getElementById('lang-current').textContent).toBe('Português (BR)')
   })
 
-  test('removes ?lang query param and sets clean canonical when keepQueryParam is false', async () => {
+  test('removes ?lang query param and updates existing canonical when keepQueryParam is false', async () => {
+    const existingCanonical = document.createElement('link')
+    existingCanonical.setAttribute('rel', 'canonical')
+    existingCanonical.setAttribute('href', 'https://servy-win.github.io/?lang=zh')
+    document.head.appendChild(existingCanonical)
+
     window.history.replaceState({}, '', 'http://localhost/downloads?lang=zh#top')
 
     await i18n.setLang('en', false)
@@ -181,6 +185,7 @@ describe('setLang', () => {
     expect(window.location.search).toBe('')
     expect(window.location.hash).toBe('')
     expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('en_US')
+    expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)
     expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://servy-win.github.io/downloads/')
   })
 
@@ -202,7 +207,7 @@ describe('setLang', () => {
     await expect(i18n.setLang('en', false)).resolves.toBeUndefined()
 
     // Simulate HTTP 404 failure
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => { })
     mockFetchSuccess({ en: SAMPLE_EN })
     await i18n.setLang('zh', true)
     expect(errorSpy).toHaveBeenCalledWith('Failed to load zh translations:', expect.any(Error))
@@ -291,7 +296,7 @@ describe('initLanguageMenu', () => {
     expect(localStorage.getItem('lang')).toBe('zh')
     expect(assignMock).toHaveBeenCalledWith('http://localhost/?lang=zh')
 
-// Anchor link smooth scroll preserves ?lang=zh without adding a hash
+    // Anchor link smooth scroll preserves ?lang=zh without adding a hash
     window.history.replaceState({}, '', 'http://localhost/?lang=zh')
     const supportSection = document.getElementById('support')
     supportSection.scrollIntoView = jest.fn()

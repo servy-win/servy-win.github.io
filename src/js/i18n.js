@@ -242,18 +242,21 @@ export async function setLang(lang, keepQueryParam = true) {
 
     window.history.replaceState({}, '', url)
 
-    // Update <link rel="canonical"> so each language variant is self-canonicalized for indexing
-    const canonicalEl = document.querySelector('link[rel="canonical"]')
-    if (canonicalEl) {
-      const pathname = window.location.pathname.endsWith('/')
-        ? window.location.pathname
-        : `${window.location.pathname}/`
-      const pageUrl = `https://servy-win.github.io${pathname}`
-      const canonicalUrl = keepQueryParam
-        ? `${pageUrl}?lang=${targetLang}`
-        : pageUrl
-      canonicalEl.setAttribute('href', canonicalUrl)
+    // Create or update <link rel="canonical"> dynamically so static HTML does not declare a conflicting canonical
+    let canonicalEl = document.querySelector('link[rel="canonical"]')
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link')
+      canonicalEl.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonicalEl)
     }
+    const pathname = window.location.pathname.endsWith('/')
+      ? window.location.pathname
+      : `${window.location.pathname}/`
+    const pageUrl = `https://servy-win.github.io${pathname}`
+    const canonicalUrl = keepQueryParam
+      ? `${pageUrl}?lang=${targetLang}`
+      : pageUrl
+    canonicalEl.setAttribute('href', canonicalUrl)
 
     // Visually highlight the selected language in the UI
     highlightSelectedLang(targetLang)
