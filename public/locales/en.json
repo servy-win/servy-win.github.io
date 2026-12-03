@@ -80,7 +80,7 @@
   "home.useCases.ai.title": "AI Models &amp; LLMs",
   "home.useCases.ai.desc": "Host local LLMs and AI APIs such as Ollama or Stable Diffusion as always-on services.",
   "home.useCases.workers.title": "Background Workers",
-  "home.useCases.workers.desc": "Keep message queue consumers (RabbitMQ, Kafka), and long-running workers alive in the background.",
+  "home.useCases.workers.desc": "Keep message queue consumers (RabbitMQ, Kafka) and long-running workers alive in the background.",
   "home.useCases.cicd.title": "CI/CD &amp; DevOps",
   "home.useCases.cicd.desc": "Keep self-hosted build agents (GitHub Actions, GitLab Runners, Jenkins) online.",
   "home.useCases.automation.title": "Automation &amp; Scripts",
