@@ -44,7 +44,16 @@ html[data-loading] body { visibility: hidden; }`,
         tag: 'script',
         children: `(function () {
   const supported = ['en', 'zh', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko'];
-  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  const aliases = { pt: 'pt-pt' };
+  const url = new URL(window.location.href);
+  const urlLang = url.searchParams.get('lang');
+  if (Object.prototype.hasOwnProperty.call(aliases, urlLang)) {
+    url.searchParams.set('lang', aliases[urlLang]);
+    try { localStorage.setItem('lang', aliases[urlLang]); } catch {}
+    document.documentElement.setAttribute('data-loading', '');
+    window.location.replace(url.toString());
+    return;
+  }
   let storedLang = null;
   try { storedLang = localStorage.getItem('lang'); } catch {}
   const lang = supported.includes(urlLang)

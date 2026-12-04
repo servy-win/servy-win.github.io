@@ -331,6 +331,27 @@ describe('loadInitialLanguage & window events', () => {
     expect(window.currentLang).toBe('en')
   })
 
+  test('redirects ?lang=pt to ?lang=pt-pt preserving other params and hash', async () => {
+    const replaceMock = jest.spyOn(i18n.navigation, 'replace').mockImplementation(() => { })
+    window.history.replaceState({}, '', 'http://localhost/downloads/?lang=pt&x=1#support')
+
+    await i18n.loadInitialLanguage()
+
+    expect(replaceMock).toHaveBeenCalledWith('http://localhost/downloads/?lang=pt-pt&x=1#support')
+    expect(localStorage.getItem('lang')).toBe('pt-pt')
+    expect(window.currentLang).toBe('en')
+  })
+
+  test('does not redirect supported languages such as pt-br', async () => {
+    const replaceMock = jest.spyOn(i18n.navigation, 'replace').mockImplementation(() => { })
+    window.history.replaceState({}, '', 'http://localhost/?lang=pt-br')
+
+    await i18n.loadInitialLanguage()
+
+    expect(replaceMock).not.toHaveBeenCalled()
+    expect(window.currentLang).toBe('pt-br')
+  })
+
   test('handles popstate event', async () => {
     window.history.replaceState({}, '', 'http://localhost/?lang=zh')
     window.dispatchEvent(new PopStateEvent('popstate'))

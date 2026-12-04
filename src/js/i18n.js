@@ -26,6 +26,14 @@ window.currentLang = 'en'
 export const supportedLangs = ['en', 'zh', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko']
 
 /**
+ * Language aliases redirected to a supported language code (e.g. `?lang=pt` -> `?lang=pt-pt`).
+ * @type {Object.<string, string>}
+ */
+const langAliases = {
+  pt: 'pt-pt',
+}
+
+/**
  * Native display labels for supported languages.
  * @type {Object.<string, string>}
  */
@@ -276,6 +284,26 @@ export async function setLang(lang, keepQueryParam = true) {
  */
 export const navigation = {
   assign: (url) => window.location.assign(url),
+  replace: (url) => window.location.replace(url),
+}
+
+/**
+ * Redirects an aliased `?lang` value (e.g. `pt`) to its supported language (e.g. `pt-pt`),
+ * preserving the other query parameters and the hash. Uses `replace` so no history entry is added.
+ *
+ * @returns {boolean} `true` if a redirect was triggered.
+ */
+function redirectLangAlias() {
+  const url = new URL(window.location.href)
+  const urlLang = url.searchParams.get('lang')
+  if (!urlLang || !Object.hasOwn(langAliases, urlLang)) return false
+
+  // eslint-disable-next-line security/detect-object-injection
+  const targetLang = langAliases[urlLang]
+  storeLang(targetLang)
+  url.searchParams.set('lang', targetLang)
+  navigation.replace(url.toString())
+  return true
 }
 
 /**
@@ -398,6 +426,12 @@ export function initLanguageMenu() {
  * @returns {Promise<void>}
  */
 export async function loadInitialLanguage() {
+  if (redirectLangAlias()) {
+    // Keep the page hidden until the redirected page loads
+    document.documentElement.setAttribute('data-loading', '')
+    return
+  }
+
   const params = new URLSearchParams(window.location.search)
   const urlLang = params.get('lang')
   const storedLang = getStoredLang()
@@ -431,6 +465,8 @@ export async function loadInitialLanguage() {
 
 // Listen for browser back/forward buttons to reflect language state
 window.addEventListener('popstate', () => {
+  if (redirectLangAlias()) return
+
   const params = new URLSearchParams(window.location.search)
   const urlLang = params.get('lang')
   const storedLang = getStoredLang()
