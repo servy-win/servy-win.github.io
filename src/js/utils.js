@@ -45,8 +45,7 @@ const storeCookieNotice = () => {
  * @returns {void}
  */
 export const initCommonLayout = () => {
-  // Initialize Google Analytics and Google Ads Conversion Tracking
-  // initGA('G-VQ7924LC4H', 'AW-16758312117')
+  // Initialize Google Analytics
   initGA('G-VQ7924LC4H')
 
   // Initialize Header Hamburger Menu
