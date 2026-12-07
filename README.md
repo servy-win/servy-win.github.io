@@ -31,13 +31,49 @@ The project employs several advanced front-end techniques to ensure optimal perf
 
 ## Project Structure
 
-* **index.html:** The main landing page.
-* **downloads/:** Directory containing the Downloads page.
-* **contact/:** Directory containing the contact form.
-* **privacy/:** Directory containing the privacy policy page.
-* **public/locales/:** Translation JSON files for English (`en.json`), Simplified Chinese (`zh.json`), French (`fr.json`), German (`de.json`), Spanish (`es.json`), Japanese (`ja.json`), Brazilian Portuguese (`pt-br.json`), European Portuguese (`pt-pt.json`), Italian (`it.json`), and Korean (`ko.json`).
-* **src/js/:** Modular JavaScript logic including internationalization (`i18n.js`), analytics, utility functions, and API handlers.
-* **src/css/:** Component-based CSS utilizing CSS variables for theme management.
+```text
+servy-win.github.io/
+├── __tests__/            # Unit tests for various page logic (e.g., privacy policy, contact form)
+├── contact/
+│   └── index.html        # Contact page HTML markup, SEO tags, and JSON-LD schema
+├── downloads/
+│   └── index.html        # Downloads page HTML markup, SEO tags, and JSON-LD schema
+├── privacy/
+│   └── index.html        # Privacy policy page HTML markup, third-party disclosures, and JSON-LD schema
+├── public/
+│   ├── assets/           # Static assets (images, favicons, self-hosted fonts)
+│   ├── locales/          # i18n translation JSON files (en, fr, de, es, pt-br, pt-pt, it, zh, ja, ko)
+│   ├── privacy.json      # Privacy policy metadata (last-updated date)
+│   ├── site.webmanifest  # Web app manifest
+│   └── sitemap.xml       # Multilingual XML sitemap
+├── scripts/              # Build post-processing scripts
+├── src/
+│   ├── css/
+│   │   ├── base.css      # Shared layout, theme variables, header, and footer styles
+│   │   ├── home.css      # Home page specific styles
+│   │   ├── contact.css   # Contact page form styles
+│   │   └── privacy.css   # Privacy policy page styles
+│   └── js/
+│       ├── contact.js    # Contact page form handling and validation logic
+│       ├── ga.js         # Google Analytics initialization and event tracking
+│       ├── i18n.js       # Internationalization loader and DOM translation engine
+│       ├── main.js       # Core application initialization for standard pages
+│       ├── privacy.js    # Privacy policy page logic and localized last-updated date rendering
+│       ├── stats.js      # GitHub API release & download statistics fetching and caching
+│       └── utils.js      # Shared UI utilities (theme toggle, mobile navigation, cookie notice)
+├── index.html            # Main landing page HTML markup, SEO tags, and JSON-LD schema
+├── vite.config.js        # Vite multi-page build & asset optimization settings
+└── package.json          # Project metadata and script definitions
+```
+
+## Privacy & Third-Party Disclosures
+
+The `privacy/index.html` page documents data handling across all 10 supported locales (`en`, `fr`, `de`, `es`, `pt-br`, `pt-pt`, `it`, `zh`, `ja`, `ko`). The page dynamically renders a localized last-updated date from `public/privacy.json` via `src/js/privacy.js` and covers:
+
+* **Analytics:** Aggregated traffic metrics via Google Analytics with opt-out details.
+* **Browser Storage:** Essential `localStorage` usage for theme, language preferences, and cached GitHub statistics.
+* **Contact Form:** Form submission processing via Formspree.
+* **Hosting, Scope & Retention:** Static hosting and release statistics on GitHub, policy scope, data retention, and updates.
 
 ## Development
 
@@ -69,6 +105,7 @@ npm run build
 ```
 
 The build process includes:
+
 * Minification.
 * CSS minification and hashed asset filenames via Vite.
 * CSS preload injection for generated pages.
