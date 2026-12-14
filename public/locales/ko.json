@@ -53,7 +53,7 @@
   "home.features.process.title": "완벽한 프로세스 제어",
   "home.features.process.desc": "명령줄 인수, 작업 디렉터리, 프로세스 우선순위, CPU 선호도 및 환경 변수를 자유롭게 설정할 수 있습니다.",
   "home.features.security.title": "엔터프라이즈 보안",
-  "home.features.security.desc": "최소 권한 원칙을 적용한 서비스별 격리를 제공합니다. gMSA, Active Directory 또는 로컬 시스템 계정으로 실행할 수 있습니다.",
+  "home.features.security.desc": "최소 권한 원칙에 따른 서비스별 격리. 로컬, 도메인, 가상, sMSA, gMSA 또는 dMSA 계정으로 실행할 수 있습니다.",
   "home.features.hooks.title": "수명 주기 훅",
   "home.features.hooks.desc": "내장 로깅 및 제한 시간 설정과 함께 시작 또는 중지 전후에 명령을 실행할 수 있습니다.",
   "home.features.monitoring.title": "실시간 모니터링 및 로깅",

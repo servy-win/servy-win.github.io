@@ -53,7 +53,7 @@
   "home.features.process.title": "Control total de procesos",
   "home.features.process.desc": "Configura argumentos de línea de comandos, directorio de trabajo, prioridad de proceso, afinidad de CPU y variables de entorno.",
   "home.features.security.title": "Seguridad empresarial",
-  "home.features.security.desc": "Aislamiento por servicio con privilegios mínimos. Ejecuta bajo cuentas gMSA, Active Directory o Sistema local.",
+  "home.features.security.desc": "Aislamiento por servicio con privilegios mínimos. Ejecución bajo cuentas locales, de dominio, virtuales, sMSA, gMSA o dMSA.",
   "home.features.hooks.title": "Hooks de ciclo de vida",
   "home.features.hooks.desc": "Ejecuta comandos antes y después de iniciar o detener el servicio, con registro integrado y tiempos de espera.",
   "home.features.monitoring.title": "Supervisión y registro en vivo",

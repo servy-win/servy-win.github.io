@@ -53,7 +53,7 @@
   "home.features.process.title": "完全なプロセス制御",
   "home.features.process.desc": "コマンドライン引数、作業ディレクトリ、プロセス優先度、CPU アフィニティ、環境変数を柔軟に設定できます。",
   "home.features.security.title": "エンタープライズセキュリティ",
-  "home.features.security.desc": "最小権限の原則に基づくサービスごとの分離。gMSA、Active Directory、またはローカルシステムアカウントで実行できます。",
+  "home.features.security.desc": "最小特権の原則に基づくサービスごとの分離。ローカル、ドメイン、仮想、sMSA、gMSA、または dMSA アカウントで実行できます。",
   "home.features.hooks.title": "ライフサイクルフック",
   "home.features.hooks.desc": "組み込みのログ記録とタイムアウト制御付きで、起動および停止の前後にコマンドを実行できます。",
   "home.features.monitoring.title": "リアルタイム監視とログ記録",

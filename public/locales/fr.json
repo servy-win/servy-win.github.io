@@ -53,7 +53,7 @@
   "home.features.process.title": "Contrôle complet des processus",
   "home.features.process.desc": "Définissez les arguments de ligne de commande, le répertoire de travail, la priorité du processus, l'affinité CPU et les variables d'environnement.",
   "home.features.security.title": "Sécurité d'entreprise",
-  "home.features.security.desc": "Isolation par service selon le principe du moindre privilège. Exécutez sous des comptes gMSA, Active Directory ou Système local.",
+  "home.features.security.desc": "Isolation par service selon le principe du moindre privilège. Exécutez sous des comptes locaux, de domaine, virtuels, sMSA, gMSA ou dMSA.",
   "home.features.hooks.title": "Hooks de cycle de vie",
   "home.features.hooks.desc": "Exécutez des commandes avant et après le démarrage ou l'arrêt, avec journalisation intégrée et délais d'expiration.",
   "home.features.monitoring.title": "Surveillance et journalisation en temps réel",

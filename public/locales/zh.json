@@ -53,7 +53,7 @@
   "home.features.process.title": "全面进程控制",
   "home.features.process.desc": "灵活配置命令行参数、工作目录、进程优先级、CPU 相关性及环境变量。",
   "home.features.security.title": "企业级安全",
-  "home.features.security.desc": "基于最小权限原则的单服务隔离，支持以 gMSA、Active Directory 或本地系统帐户运行。",
+  "home.features.security.desc": "基于最小权限原则的按服务隔离。支持在本地、域、虚拟、sMSA、gMSA 或 dMSA 账户下运行。",
   "home.features.hooks.title": "生命周期钩子",
   "home.features.hooks.desc": "在服务启动或停止前后运行自定义命令，并内置日志记录与超时控制。",
   "home.features.monitoring.title": "实时监控与日志",

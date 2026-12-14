@@ -53,7 +53,7 @@
   "home.features.process.title": "Full Process Control",
   "home.features.process.desc": "Set command-line arguments, working directory, process priority, CPU affinity, and environment variables.",
   "home.features.security.title": "Enterprise Security",
-  "home.features.security.desc": "Per-service isolation with least privilege. Run as gMSA, Active Directory, or Local System accounts.",
+  "home.features.security.desc": "Per-service isolation with least privilege. Run under local, domain, virtual, sMSA, gMSA, or dMSA accounts.",
   "home.features.hooks.title": "Lifecycle Hooks",
   "home.features.hooks.desc": "Run commands before and after launch or stop, with built-in logging and timeouts.",
   "home.features.monitoring.title": "Live Monitoring &amp; Logging",
