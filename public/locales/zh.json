@@ -137,7 +137,7 @@
   "privacy.description": "Servy 网站隐私政策，说明 Google Analytics 使用方式、浏览器本地存储以及联系表单数据处理。",
   "privacy.ogDescription": "Servy 网站隐私政策，说明 Google Analytics 使用方式、浏览器本地存储以及联系表单数据处理。",
   "privacy.heading": "隐私政策",
-  "privacy.intro": "Servy 是一个基于 MIT 许可证发布的免费开源软件项目。本隐私政策说明了您访问 servy-win.github.io 时信息的处理方式，且仅适用于本网站，不适用于您安装在计算机上的 Servy 软件。本网站不需要用户账户，不托管或展示任何广告，也不会出于营销目的向广告商、数据经纪人或第三方出售、出租或共享个人数据。本网站处理的信息仅限于必要的浏览器偏好设置、联系表单提交内容以及严格用于维护和改进网站的标准汇总分析数据。 本网站涉及的第三方服务仅有 Google Analytics（分析）、GitHub（托管和版本发布统计）以及 Formspree（联系表单），下文将分别说明。",
+  "privacy.intro": "Servy 是一个基于 MIT 许可证发布的免费开源软件项目。本隐私政策说明了您访问 servy-win.github.io 时信息的处理方式，且仅适用于本网站，不适用于您安装在计算机上的 Servy 软件。本网站不需要用户账户，不托管或展示任何广告，也不会出于营销目的向广告商、数据经纪人或第三方出售、出租或共享个人数据。本网站处理的信息仅限于必要的浏览器偏好设置、联系表单提交内容以及严格用于维护和改进网站的标准汇总分析数据。本网站涉及的第三方服务仅有 Google Analytics（分析）、GitHub（托管和版本发布统计）以及 Formspree（联系表单），下文将分别说明。",
   "privacy.lastUpdated": "最后更新：{date}",
   "privacy.analytics.heading": "流量统计",
   "privacy.analytics.desc": "本网站使用 Google Analytics 4 来了解汇总流量、页面浏览量、语言选择和引荐来源。仅在您首次移动鼠标或触摸屏幕后才会加载 Analytics，且 Cookie 提示横幅仅供告知，不会启用或禁用 Analytics。Google Analytics 使用第一方 Cookie（<code>_ga</code> 和 <code>_ga_*</code>）来区分访问。广告功能和广告个性化均已禁用，且不会设置任何第三方广告 Cookie。",
