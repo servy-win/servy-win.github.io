@@ -22,6 +22,16 @@ const SAMPLE_ZH = {
   'nav.docsTitle': '查看 Servy 文档',
 }
 
+const SAMPLE_ZH_TW = {
+  'home.title': 'Servy - 企業級 Windows 服務包裝程式',
+  'home.description': '繁體中文描述',
+  'nav.home': '首頁',
+  'home.features.shutdown.desc': '透過 <code>Ctrl+C</code> 平順停止處理程序。',
+  'contact.form.namePlaceholder': '姓名',
+  'nav.toggleDarkMode': '切換深色模式',
+  'nav.docsTitle': '檢視 Servy 文件',
+}
+
 const SAMPLE_FR = {
   'home.title': 'Servy - Wrapper de services Windows de niveau entreprise',
   'home.description': 'Description française',
@@ -58,6 +68,7 @@ const buildDOM = () => {
       <div class="lang-menu" id="lang-menu">
         <button type="button" data-lang="en" data-selected="true" aria-current="true">English</button>
         <button type="button" data-lang="zh" aria-current="false">简体中文</button>
+        <button type="button" data-lang="zh-tw" aria-current="false">繁體中文</button>
         <button type="button" data-lang="fr" aria-current="false">Français</button>
         <button type="button" data-lang="de" aria-current="false">Deutsch</button>
         <button type="button" data-lang="es" aria-current="false">Español</button>
@@ -80,7 +91,7 @@ const buildDOM = () => {
   `
 }
 
-const mockFetchSuccess = (map = { en: SAMPLE_EN, zh: SAMPLE_ZH, fr: SAMPLE_FR, 'pt-br': SAMPLE_PT_BR }) => {
+const mockFetchSuccess = (map = { en: SAMPLE_EN, zh: SAMPLE_ZH, 'zh-tw': SAMPLE_ZH_TW, fr: SAMPLE_FR, 'pt-br': SAMPLE_PT_BR }) => {
   globalThis.fetch = jest.fn(async (url) => {
     const match = url.match(/locales\/([a-z-]+)\.json$/)
     const lang = match ? match[1] : 'en'
@@ -113,7 +124,7 @@ afterEach(() => {
 
 describe('supportedLangs', () => {
   test('exposes all supported languages', () => {
-    expect(i18n.supportedLangs).toEqual(['en', 'zh', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko'])
+    expect(i18n.supportedLangs).toEqual(['en', 'zh', 'zh-tw', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko'])
   })
 })
 
@@ -147,7 +158,7 @@ describe('setLang', () => {
     expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('zh_CN')
     expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://servy-win.github.io/?lang=zh')
     expect(window.location.search).toBe('?lang=zh')
-    expect(document.getElementById('lang-current').textContent).toBe('中文')
+    expect(document.getElementById('lang-current').textContent).toBe('简体中文')
     expect(document.querySelector('[data-lang="zh"]').getAttribute('data-selected')).toBe('true')
     expect(document.querySelector('[data-lang="en"]').getAttribute('aria-current')).toBe('false')
     expect(listener).toHaveBeenCalledTimes(1)
@@ -170,6 +181,13 @@ describe('setLang', () => {
     expect(document.documentElement.lang).toBe('pt-br')
     expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('pt_BR')
     expect(document.getElementById('lang-current').textContent).toBe('Português (BR)')
+
+    await i18n.setLang('zh-tw', true)
+
+    expect(globalThis.fetch).toHaveBeenCalledWith('/locales/zh-tw.json')
+    expect(document.documentElement.lang).toBe('zh-tw')
+    expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('zh_TW')
+    expect(document.getElementById('lang-current').textContent).toBe('繁體中文')
   })
 
   test('removes ?lang query param and updates existing canonical when keepQueryParam is false', async () => {

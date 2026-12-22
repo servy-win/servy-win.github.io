@@ -43,7 +43,7 @@ html[data-loading] body { visibility: hidden; }`,
       {
         tag: 'script',
         children: `(function () {
-  const supported = ['en', 'zh', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko'];
+  const supported = ['en', 'zh', 'zh-tw', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko'];
   const aliases = { pt: 'pt-pt' };
   const url = new URL(window.location.href);
   const urlLang = url.searchParams.get('lang');

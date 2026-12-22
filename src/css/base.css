@@ -158,6 +158,10 @@ html[lang="zh"] {
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 
+html[lang="zh-tw"] {
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
 html[lang="ja"] {
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', 'Segoe UI', Helvetica, Arial, sans-serif;
 }
@@ -250,11 +254,14 @@ section:not(.cookie-notice) li {
 
 html[lang="zh"] section:not(.cookie-notice) p,
 html[lang="zh"] section:not(.cookie-notice) li,
+html[lang="zh-tw"] section:not(.cookie-notice) p,
+html[lang="zh-tw"] section:not(.cookie-notice) li,
 html[lang="ja"] section:not(.cookie-notice) p,
 html[lang="ja"] section:not(.cookie-notice) li,
 html[lang="ko"] section:not(.cookie-notice) p,
 html[lang="ko"] section:not(.cookie-notice) li {
-  line-height: 1.75rem;
+  font-size: 1.05rem;
+  line-height: 1.8rem;
 }
 
 p.blockquote {

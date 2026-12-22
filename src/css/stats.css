@@ -251,6 +251,8 @@ body.is-loading footer {
 
 html[lang="zh"] .stat .label,
 html[lang="zh"] .asset-meta,
+html[lang="zh-tw"] .stat .label,
+html[lang="zh-tw"] .asset-meta,
 html[lang="ja"] .stat .label,
 html[lang="ja"] .asset-meta,
 html[lang="ko"] .stat .label,

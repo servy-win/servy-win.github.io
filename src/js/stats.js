@@ -29,6 +29,7 @@ function t(key, fallback) {
 const LOCALE_MAP = {
   en: 'en-US',
   zh: 'zh-CN',
+  'zh-tw': 'zh-TW',
   fr: 'fr-FR',
   de: 'de-DE',
   es: 'es-ES',

@@ -42,7 +42,7 @@ servy-win.github.io/
 │   └── index.html        # Privacy policy page HTML markup, third-party disclosures, and JSON-LD schema
 ├── public/
 │   ├── assets/           # Static assets (images, favicons, self-hosted fonts)
-│   ├── locales/          # i18n translation JSON files (en, fr, de, es, pt-br, pt-pt, it, zh, ja, ko)
+│   ├── locales/          # i18n translation JSON files (en, fr, de, es, pt-br, pt-pt, it, zh, zh-tw, ja, ko)
 │   ├── privacy.json      # Privacy policy metadata (last-updated date)
 │   ├── site.webmanifest  # Web app manifest
 │   └── sitemap.xml       # Multilingual XML sitemap
@@ -68,7 +68,7 @@ servy-win.github.io/
 
 ## Privacy & Third-Party Disclosures
 
-The `privacy/index.html` page documents data handling across all 10 supported locales (`en`, `fr`, `de`, `es`, `pt-br`, `pt-pt`, `it`, `zh`, `ja`, `ko`). The page dynamically renders a localized last-updated date from `public/privacy.json` via `src/js/privacy.js` and covers:
+The `privacy/index.html` page documents data handling across all 11 supported locales (`en`, `fr`, `de`, `es`, `pt-br`, `pt-pt`, `it`, `zh`, `zh-tw`, `ja`, `ko`). The page dynamically renders a localized last-updated date from `public/privacy.json` via `src/js/privacy.js` and covers:
 
 * **Analytics:** Aggregated traffic metrics via Google Analytics with opt-out details.
 * **Browser Storage:** Essential `localStorage` usage for theme, language preferences, and cached GitHub statistics.

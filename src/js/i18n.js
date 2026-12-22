@@ -1,6 +1,7 @@
 /**
  * @file i18n.js
  * @description Internationalization (i18n) module supporting English ('en'), Simplified Chinese ('zh'),
+ * Traditional Chinese ('zh-tw'),
  * French ('fr'), German ('de'), Spanish ('es'), Japanese ('ja'), Brazilian Portuguese ('pt-br'),
  * European Portuguese ('pt-pt'), Italian ('it'), and Korean ('ko').
  * Handles loading and applying localized strings, URL query synchronization,
@@ -23,7 +24,7 @@ window.currentLang = 'en'
  * List of supported language codes.
  * @type {string[]}
  */
-export const supportedLangs = ['en', 'zh', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko']
+export const supportedLangs = ['en', 'zh', 'zh-tw', 'fr', 'de', 'es', 'ja', 'pt-br', 'pt-pt', 'it', 'ko']
 
 /**
  * Language aliases redirected to a supported language code (e.g. `?lang=pt` -> `?lang=pt-pt`).
@@ -39,7 +40,8 @@ const langAliases = {
  */
 const langLabels = {
   en: 'English',
-  zh: '中文',
+  zh: '简体中文',
+  'zh-tw': '繁體中文',
   fr: 'Français',
   de: 'Deutsch',
   es: 'Español',
@@ -57,6 +59,7 @@ const langLabels = {
 const ogLocales = {
   en: 'en_US',
   zh: 'zh_CN',
+  'zh-tw': 'zh_TW',
   fr: 'fr_FR',
   de: 'de_DE',
   es: 'es_ES',
