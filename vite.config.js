@@ -61,6 +61,14 @@ html[data-loading] body { visibility: hidden; }`,
     : supported.includes(storedLang)
       ? storedLang
       : 'en';
+
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'fetch';
+  preload.href = '/locales/' + lang + '.json';
+  preload.crossOrigin = 'anonymous';
+  document.head.appendChild(preload);
+
   if (lang !== 'en') {
     document.documentElement.setAttribute('data-loading', '');
   }
