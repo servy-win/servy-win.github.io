@@ -22,6 +22,8 @@ section.hero h1 {
 @media (max-width: 600px) {
   section.hero h1 {
     margin-top: 4rem;
+    font-size: 1.75rem;
+    text-wrap: wrap;
   }
 }
 
@@ -32,7 +34,7 @@ section.hero h1 {
   gap: 3rem;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 0.5rem;
 }
 
 .hero-text {
