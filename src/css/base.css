@@ -11,10 +11,11 @@
   --accent: #1E8CB0;
   --accent-hover: #25A2C9;
   --accent-pressed: #18718E;
-  --accent-text: #1A7D9E;
+  --accent-text: #18718E;
 
   --primary: #18718E;
-  --secondary: #1A7D9E;
+  --secondary: #18718E;
+  --link-hover: #145F78;
   --dark: #2c3e50;
   --light: #ecf0f1;
   --blockquote-bg: #edf4f7;
@@ -110,6 +111,7 @@
   color-scheme: dark;
   --primary: #49B8DB;
   --secondary: #49B8DB;
+  --link-hover: #5CC3E3;
   --dark: #ecf0f1;
   --light: #2c3e50;
   --blockquote-bg: #1e2a33;
@@ -227,7 +229,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--link-hover);
 }
 
 :focus-visible {
@@ -841,7 +843,7 @@ footer a {
 
 footer a:hover {
   text-decoration: underline;
-  color: var(--accent-hover);
+  color: var(--link-hover);
 }
 
 footer p {
