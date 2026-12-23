@@ -1,7 +1,13 @@
 :root {
-  --stats-error-color: #e74c3c;
+  --stats-error-color: #c0392b;
   --badge-pre-bg: #f39c12;
-  --badge-pre-color: #fff;
+  --badge-pre-color: #1a1a1a;
+}
+
+[data-theme="dark"] {
+  --stats-error-color: #f87171;
+  --badge-pre-bg: #f59e0b;
+  --badge-pre-color: #1a1a1a;
 }
 
 /* Keep the footer hidden until the page content is ready, so it doesn't jump around */
@@ -26,49 +32,51 @@ body.is-loading footer {
 }
 
 #stats-container {
-  margin-bottom: 8rem;
+  margin-bottom: 6rem;
 }
 
 /* Total Downloads Card */
 .total-downloads-card {
-  background: var(--form-bg);
-  border: 1px solid var(--form-border);
-  border-radius: var(--border-radius);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
   padding: 2rem;
   text-align: center;
   margin-bottom: 2rem;
 }
 
-.total-downloads-card h2 {
+section.total-downloads-card h2 {
   margin-top: 0;
-  font-size: 1.2rem;
-  color: var(--text-color) !important;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-color);
 }
 
 .big-number {
+  font-variant-numeric: tabular-nums;
   font-size: 3.5rem;
   font-weight: 700;
-  color: var(--text-color);
-  line-height: 1;
+  line-height: 1.1;
 }
 
 /* Stats Timestamp Styles */
 #last-updated {
   margin-top: 1rem;
   margin-bottom: 0;
-  color: var(--text-color);
+  color: var(--footer-text);
   font-size: 0.875rem;
   text-align: center;
   font-family: inherit;
-  opacity: 0.8;
   display: none;
 }
 
 /* Release Cards */
 .release-card {
-  background: var(--form-bg);
-  border: 1px solid var(--form-border);
-  border-radius: var(--border-radius);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -91,12 +99,13 @@ body.is-loading footer {
 .release-title {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .release-title h3 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
 }
 
 .release-date {
@@ -105,10 +114,11 @@ body.is-loading footer {
 }
 
 .badge {
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--border-radius);
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -144,8 +154,9 @@ body.is-loading footer {
 }
 
 .stat .value {
-  font-family: monospace;
-  font-size: 1.1rem;
+  font-family: var(--code-font);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
 }
 
 .avatar {
@@ -203,7 +214,8 @@ body.is-loading footer {
 }
 
 .asset-downloads {
-  font-family: monospace;
+  font-family: var(--code-font);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 600px) {
@@ -225,26 +237,19 @@ body.is-loading footer {
   }
 }
 
-/* Release Title Link */
+/* Links Hover Effect */
 .release-link {
   color: inherit;
-  /* Keep the title text color */
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color 0.15s ease;
 }
 
 .release-link:hover {
   text-decoration: underline;
-  color: var(--secondary);
-  /* Optional: Use your brand link color on hover */
+  color: var(--accent-hover);
 }
 
-/* Asset Link Hover Effect */
-.asset-link:hover {
-  text-decoration: underline;
-}
-
-/* Author Link Hover Effect */
+.asset-link:hover,
 .author-link:hover {
   text-decoration: underline;
 }
