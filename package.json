@@ -32,7 +32,7 @@
     "jest-environment-jsdom": "^30.5.2",
     "npm-check-updates": "^23.1.1",
     "terser": "^5.51.4",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vite-plugin-compression2": "^2.5.4",
     "vite-plugin-html": "^3.2.2"
   },
