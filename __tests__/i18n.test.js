@@ -59,6 +59,7 @@ const buildDOM = () => {
     <title data-i18n="home.title">Servy - Enterprise-Grade Windows Service Wrapper</title>
     <meta name="description" data-i18n-content="home.description" content="English description">
     <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://servy-win.github.io/">
   `
   document.body.innerHTML = `
     <div class="lang-dropdown" id="lang-dropdown">
@@ -156,6 +157,7 @@ describe('setLang', () => {
     expect(document.title).toBe('Servy - 企业级 Windows 服务包装器')
     expect(document.querySelector('meta[name="description"]').getAttribute('content')).toBe('中文描述')
     expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('zh_CN')
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe('https://servy-win.github.io/?lang=zh')
     expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://servy-win.github.io/?lang=zh')
     expect(window.location.search).toBe('?lang=zh')
     expect(document.getElementById('lang-current').textContent).toBe('简体中文')
@@ -173,6 +175,7 @@ describe('setLang', () => {
     expect(globalThis.fetch).toHaveBeenCalledWith('/locales/fr.json')
     expect(document.documentElement.lang).toBe('fr')
     expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('fr_FR')
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe('https://servy-win.github.io/?lang=fr')
     expect(document.getElementById('lang-current').textContent).toBe('Français')
 
     await i18n.setLang('pt-br', true)
@@ -180,6 +183,7 @@ describe('setLang', () => {
     expect(globalThis.fetch).toHaveBeenCalledWith('/locales/pt-br.json')
     expect(document.documentElement.lang).toBe('pt-br')
     expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('pt_BR')
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe('https://servy-win.github.io/?lang=pt-br')
     expect(document.getElementById('lang-current').textContent).toBe('Português (BR)')
 
     await i18n.setLang('zh-tw', true)
@@ -187,6 +191,7 @@ describe('setLang', () => {
     expect(globalThis.fetch).toHaveBeenCalledWith('/locales/zh-tw.json')
     expect(document.documentElement.lang).toBe('zh-tw')
     expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('zh_TW')
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe('https://servy-win.github.io/?lang=zh-tw')
     expect(document.getElementById('lang-current').textContent).toBe('繁體中文')
   })
 
@@ -203,8 +208,29 @@ describe('setLang', () => {
     expect(window.location.search).toBe('')
     expect(window.location.hash).toBe('')
     expect(document.querySelector('meta[property="og:locale"]').getAttribute('content')).toBe('en_US')
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe('https://servy-win.github.io/downloads/')
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1)
     expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://servy-win.github.io/downloads/')
+  })
+
+  test('never appends ?lang=en to canonical URL, og:url, or address bar even when keepQueryParam is true', async () => {
+    window.history.replaceState({}, '', 'http://localhost/?lang=en')
+
+    await i18n.setLang('en', true)
+
+    expect(window.currentLang).toBe('en')
+    expect(window.location.search).toBe('')
+    expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://servy-win.github.io/')
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe('https://servy-win.github.io/')
+  })
+
+  test('normalizes /index.html to / in canonical URL and og:url', async () => {
+    window.history.replaceState({}, '', 'http://localhost/index.html?lang=pt-br')
+
+    await i18n.setLang('pt-br', true)
+
+    expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://servy-win.github.io/?lang=pt-br')
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe('https://servy-win.github.io/?lang=pt-br')
   })
 
   test('falls back to English for unsupported language codes', async () => {
@@ -212,6 +238,8 @@ describe('setLang', () => {
 
     expect(window.currentLang).toBe('en')
     expect(globalThis.fetch).toHaveBeenCalledWith('/locales/en.json')
+    expect(document.querySelector('link[rel="canonical"]').getAttribute('href')).toBe('https://servy-win.github.io/')
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe('https://servy-win.github.io/')
   })
 
   test('handles title without data-i18n and handles storage/fetch errors gracefully', async () => {

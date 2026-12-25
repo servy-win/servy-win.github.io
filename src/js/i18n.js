@@ -185,11 +185,11 @@ function highlightSelectedLang(lang) {
 /**
  * Changes the website language to the specified `lang`,
  * fetches corresponding translation JSON,
- * applies translations, updates page title, canonical link, and URL,
+ * applies translations, updates page title, canonical link, og:url, and URL,
  * and highlights the selected language button.
  *
  * @param {string} lang - Language code to switch to.
- * @param {boolean} [keepQueryParam=true] - Whether to include `?lang=xx` in the address bar.
+ * @param {boolean} [keepQueryParam=true] - Whether to include `?lang=xx` in the address bar for non-English locales.
  * @returns {Promise<void>}
  */
 export async function setLang(lang, keepQueryParam = true) {
@@ -242,9 +242,10 @@ export async function setLang(lang, keepQueryParam = true) {
       ogLocale.setAttribute('content', ogLocales[targetLang] || 'en_US')
     }
 
-    // Update URL query parameter while preserving any active hash fragment
+    // Update URL query parameter (never keep ?lang=en) and strip hash fragment
+    const shouldKeepParam = keepQueryParam && targetLang !== 'en'
     const url = new URL(window.location.href)
-    if (keepQueryParam) {
+    if (shouldKeepParam) {
       url.searchParams.set('lang', targetLang)
     } else {
       url.searchParams.delete('lang')
@@ -260,14 +261,19 @@ export async function setLang(lang, keepQueryParam = true) {
       canonicalEl.setAttribute('rel', 'canonical')
       document.head.appendChild(canonicalEl)
     }
-    const pathname = window.location.pathname.endsWith('/')
-      ? window.location.pathname
-      : `${window.location.pathname}/`
+    const rawPath = window.location.pathname === '/index.html' ? '/' : window.location.pathname
+    const pathname = rawPath.endsWith('/') ? rawPath : `${rawPath}/`
     const pageUrl = `https://servy-win.github.io${pathname}`
-    const canonicalUrl = keepQueryParam
+    const canonicalUrl = shouldKeepParam
       ? `${pageUrl}?lang=${targetLang}`
       : pageUrl
     canonicalEl.setAttribute('href', canonicalUrl)
+
+    // Keep Open Graph URL in sync with canonical URL
+    const ogUrl = document.querySelector('meta[property="og:url"]')
+    if (ogUrl) {
+      ogUrl.setAttribute('content', canonicalUrl)
+    }
 
     // Visually highlight the selected language in the UI
     highlightSelectedLang(targetLang)
@@ -282,8 +288,8 @@ export async function setLang(lang, keepQueryParam = true) {
 }
 
 /**
- * Wrapper around window.location.assign for testability in jsdom.
- * @type {{ assign: (url: string) => void }}
+ * Wrapper around window.location.assign/replace for testability in jsdom.
+ * @type {{ assign: (url: string) => void, replace: (url: string) => void }}
  */
 export const navigation = {
   assign: (url) => window.location.assign(url),
@@ -423,8 +429,8 @@ export function initLanguageMenu() {
 
 /**
  * Loads initial language.
- * Keeps `?lang` in URL if present on load or changed via dropdown.
- * Strips `?lang` only when visiting root without query params.
+ * Keeps `?lang` in URL if present on load or changed via dropdown (except `en`).
+ * Strips `?lang` when visiting root without query params or when language is `en`.
  *
  * @returns {Promise<void>}
  */
@@ -452,7 +458,7 @@ export async function loadInitialLanguage() {
   }
 
   try {
-    // Keep ?lang in URL if present in request, otherwise keep clean
+    // Keep ?lang in URL if present in request (and not 'en'), otherwise keep clean
     await setLang(lang, hasUrlLang)
   } finally {
     document.documentElement.removeAttribute('data-loading')
