@@ -11,6 +11,7 @@ export default defineConfig([
       'dist/',
       '.vite/',
       'coverage/',
+      '.github/',
     ],
   },
   // 1. Add the security plugin's recommended configuration
