@@ -215,6 +215,7 @@ section.total-downloads-card h2 {
 
 .asset-meta.top-asset {
   font-weight: 700;
+  color: var(--text-color);
 }
 
 .asset-size,
