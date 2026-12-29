@@ -400,7 +400,7 @@ function getReleaseDownloads(release) {
   return assets.reduce((sum, asset) => sum + (Number(asset.download_count) || 0), 0)
 }
 
-function buildAssetItem(asset, formatter) {
+function buildAssetItem(asset, formatter, isTop = false) {
   const li = el('li', 'asset-item')
 
   const assetLink = el('a', 'asset-link')
@@ -409,7 +409,7 @@ function buildAssetItem(asset, formatter) {
   assetLink.appendChild(createAssetIcon())
   assetLink.appendChild(document.createTextNode(asset.name || t('downloads.unnamedAsset', 'Unnamed asset')))
 
-  const assetMeta = el('span', 'asset-meta')
+  const assetMeta = el('span', isTop ? 'asset-meta top-asset' : 'asset-meta')
   assetMeta.appendChild(el('span', 'asset-size', formatSize(Number(asset.size) || 0)))
   const downloadsSuffix = t('downloads.downloadsCountSuffix', 'downloads')
   assetMeta.appendChild(el('span', 'asset-downloads', `${formatter.format(Number(asset.download_count) || 0)} ${downloadsSuffix}`))
@@ -488,7 +488,12 @@ function buildReleaseCard(release, isLatest, formatter, dateOpts) {
   if (assets.length === 0) {
     assetsList.appendChild(el('li', 'no-assets', t('downloads.noAssets', 'No assets available')))
   } else {
-    assets.forEach(asset => assetsList.appendChild(buildAssetItem(asset, formatter)))
+    const maxDownloads = Math.max(...assets.map(asset => Number(asset.download_count) || 0))
+    assets.forEach(asset => {
+      const downloads = Number(asset.download_count) || 0
+      const isTop = maxDownloads > 0 && downloads === maxDownloads
+      assetsList.appendChild(buildAssetItem(asset, formatter, isTop))
+    })
   }
   assetsSection.appendChild(assetsList)
 

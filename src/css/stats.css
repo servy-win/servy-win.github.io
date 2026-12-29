@@ -213,6 +213,11 @@ section.total-downloads-card h2 {
   gap: 1rem;
 }
 
+.asset-meta.top-asset {
+  font-weight: 700;
+}
+
+.asset-size,
 .asset-downloads {
   font-family: var(--code-font);
   font-variant-numeric: tabular-nums;

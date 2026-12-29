@@ -575,3 +575,51 @@ describe('localization (langchange)', () => {
     expect(byId('error').textContent).toBe('已超出 GitHub API 请求速率限制，请几分钟后再试。')
   })
 })
+
+test('marks only the asset metadata with the highest download count as top-asset', () => {
+    renderStats([
+      makeRelease('v11.2', {
+        assets: [
+          { name: 'servy-11.2-arm64.zip', size: 50000000, download_count: 420, browser_download_url: '#' },
+          { name: 'servy-11.2-x64-installer.exe', size: 130023424, download_count: 2133, browser_download_url: '#' },
+          { name: 'servy-11.2-x64.zip', size: 52000000, download_count: 850, browser_download_url: '#' },
+        ],
+      }),
+    ])
+
+    const items = document.querySelectorAll('.asset-item')
+    expect(items[0].querySelector('.asset-meta').classList.contains('top-asset')).toBe(false)
+    expect(items[1].querySelector('.asset-meta').classList.contains('top-asset')).toBe(true)
+    expect(items[1].querySelector('.asset-link').classList.contains('top-asset')).toBe(false)
+    expect(items[2].querySelector('.asset-meta').classList.contains('top-asset')).toBe(false)
+  })
+
+  test('does not mark any asset as top-asset when all assets have zero downloads', () => {
+    renderStats([
+      makeRelease('v1.0.0', {
+        assets: [
+          { name: 'a.exe', size: 1024, download_count: 0, browser_download_url: '#' },
+          { name: 'b.zip', size: 2048, download_count: 0, browser_download_url: '#' },
+        ],
+      }),
+    ])
+
+    expect(document.querySelectorAll('.asset-meta.top-asset')).toHaveLength(0)
+  })
+
+  test('marks tied top assets when multiple assets share the maximum download count', () => {
+    renderStats([
+      makeRelease('v1.0.0', {
+        assets: [
+          { name: 'a.exe', size: 1024, download_count: 100, browser_download_url: '#' },
+          { name: 'b.zip', size: 2048, download_count: 100, browser_download_url: '#' },
+          { name: 'c.sha256', size: 64, download_count: 10, browser_download_url: '#' },
+        ],
+      }),
+    ])
+
+    const items = document.querySelectorAll('.asset-item')
+    expect(items[0].querySelector('.asset-meta').classList.contains('top-asset')).toBe(true)
+    expect(items[1].querySelector('.asset-meta').classList.contains('top-asset')).toBe(true)
+    expect(items[2].querySelector('.asset-meta').classList.contains('top-asset')).toBe(false)
+  })
